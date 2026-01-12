@@ -24,4 +24,5 @@ Route::get('/contact', function () {
 })->name('contact');
 
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/pricing/submit', [ContactController::class, 'submitPricingOrder'])->name('pricing.submit');
 

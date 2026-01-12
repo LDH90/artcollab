@@ -6,6 +6,8 @@ use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\ViewField;
 use Filament\Schemas\Schema;
 
 class ClientRequestForm
@@ -45,6 +47,8 @@ class ClientRequestForm
                                 'custom-design' => 'Custom Design',
                                 'consultation' => 'Consultation',
                                 'bulk-order' => 'Bulk Order',
+                                'quote_request' => 'Quote Request',
+                                'pricing_order' => 'Pricing Order',
                                 'other' => 'Other',
                             ])
                             ->placeholder('Select a request type')
@@ -64,6 +68,16 @@ class ClientRequestForm
                             ->hint('Maximum 1000 characters'),
                     ]),
 
+                Section::make('Order Details')
+                    ->description('Product and pricing information from pricing calculator')
+                    ->collapsed(true)
+                    ->columns(2)
+                    ->components([
+                        ViewField::make('order_details')
+                            ->view('filament.components.order-details-view')
+                            ->columnSpanFull(),
+                    ]),
+
                 Section::make('Status Management')
                     ->description('Update the request status')
                     ->collapsed(false)
@@ -77,8 +91,6 @@ class ClientRequestForm
                             ])
                             ->default('pending')
                             ->required(),
-                            
-                           
                     ]),
             ]);
     }

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('phone');
             $table->text('message');
             $table->string('request_type')->nullable();
+            $table->json('order_details')->nullable();
             $table->enum('status', ['pending', 'in_progress', 'completed'])->default('pending');
             $table->timestamps();
         });

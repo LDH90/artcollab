@@ -43,11 +43,23 @@ class ClientRequestsTable
                         'custom-design' => 'info',
                         'consultation' => 'success',
                         'bulk-order' => 'warning',
+                        'quote_request' => 'warning',
+                        'pricing_order' => 'info',
                         'other' => 'gray',
                         default => 'primary',
                     })
-                    ->formatStateUsing(fn (string $state): string => ucfirst(str_replace('-', ' ', $state)))
+                    ->formatStateUsing(fn (string $state): string => ucfirst(str_replace('-', ' ', str_replace('_', ' ', $state))))
                     ->icon('heroicon-o-tag'),
+                TextColumn::make('order_details.product')
+                    ->label('Product')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('order_details.total')
+                    ->label('Total Price')
+                    ->formatStateUsing(fn ($state): string => $state ? '€' . number_format((float)$state, 2) : 'N/A')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('status')
                     ->label('Status')
                     ->sortable()

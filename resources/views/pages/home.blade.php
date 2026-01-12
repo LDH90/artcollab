@@ -20,6 +20,33 @@
 <!-- Featured Works Section -->
 <section class="py-20 px-6 bg-white">
     <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 font-playfair">About Us</h2>
+        
+        <div class="w-full">
+            <!-- Single Full-Width Card -->
+            <div class="bg-gray-100 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold mb-2 text-gray-800 font-playfair">Our Journey</h3>
+                        <p class="text-lg text-gray-600 mb-6">Our Story of Passion, Quality, and Marine Heritage</p>
+                        <p class="text-gray-700 leading-relaxed text-xl">
+SeaWear Studio was created with a simple and clear purpose: to offer reliable clothing production with a strong focus on quality and detail. Born on the Mediterranean coast, and based in Sousse, Tunisia, we draw inspiration from the sea and the maritime lifestyle.
+                        </p>
+                    </div>
+                    <!-- Image -->
+                    <div class="h-[540px] overflow-hidden flex-shrink-0">
+                        <img src="/images/ouer-journey.jpeg" alt="Our Journey" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Work Section -->
+<section class="py-20 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
         <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 font-playfair">Our Work</h2>
         
         <div class="w-full">
@@ -48,25 +75,62 @@ Each piece is carefully produced and printed using high-quality materials made t
         <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 font-playfair">Why Choose Seawear Studio?</h2>
         
         <div class="grid md:grid-cols-4 gap-8">
-            <div class="text-center">
-                <div class="text-4xl mb-4">✨</div>
-                <h3 class="text-xl font-semibold mb-2">Custom Design</h3>
-                <p class="text-gray-600">Personalized designs tailored to your preferences</p>
+            <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                <div class="text-6xl mb-4 text-center">✨</div>
+                <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Custom Design</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Personalized designs tailored to your preferences</p>
             </div>
-            <div class="text-center">
-                <div class="text-4xl mb-4">🔨</div>
-                <h3 class="text-xl font-semibold mb-2">Quality Crafted</h3>
-                <p class="text-gray-600">Premium materials and expert craftsmanship</p>
+            <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                <div class="text-6xl mb-4 text-center">🔨</div>
+                <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Quality Crafted</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Premium materials and expert craftsmanship</p>
             </div>
-            <div class="text-center">
-                <div class="text-4xl mb-4">💨</div>
-                <h3 class="text-xl font-semibold mb-2">Fast Delivery</h3>
-                <p class="text-gray-600">Quick turnaround without compromising quality</p>
+            <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                <div class="text-6xl mb-4 text-center">💨</div>
+                <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Fast Delivery</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Quick turnaround without compromising quality</p>
             </div>
-            <div class="text-center">
-                <div class="text-4xl mb-4">🌍</div>
-                <h3 class="text-xl font-semibold mb-2">Sea-Inspired</h3>
-                <p class="text-gray-600">Designs inspired by sun, salt, and sea</p>
+            <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                <div class="text-6xl mb-4 text-center">🌍</div>
+                <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Sea-Inspired</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Designs inspired by sun, salt, and sea</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Values -->
+<section class="bg-gray-100 py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-16 text-gray-800 font-playfair">Our Mission & Values</h2>
+        
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-2xl font-bold mb-4 text-blue-600">Our Mission</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    To design and craft exceptional marine wear that seamlessly blends function and style, inspired by the beauty and challenges of life on the water. We are committed to delivering personalized solutions that exceed our clients' expectations and become cherished pieces in their maritime adventures.
+                </p>
+            </div>
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-2xl font-bold mb-4 text-blue-600">Our Values</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start">
+                        <span class="text-blue-600 mr-3">✓</span>
+                        <span><strong>Quality:</strong> Only the finest materials and craftsmanship</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-600 mr-3">✓</span>
+                        <span><strong>Integrity:</strong> Honest communication and reliable service</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-600 mr-3">✓</span>
+                        <span><strong>Innovation:</strong> Continuous improvement in design and materials</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-600 mr-3">✓</span>
+                        <span><strong>Passion:</strong> Love for the sea and dedication to our craft</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
@@ -86,10 +150,5 @@ Each piece is carefully produced and printed using high-quality materials made t
 </section>
 
     <!-- Happy Customers Section -->
-    <section id="customers" class="py-20 bg-white dark:bg-slate-950">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            @include('components.customers-section')
-        </div>
-    </section>
 
 @endsection

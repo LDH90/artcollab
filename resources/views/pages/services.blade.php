@@ -71,19 +71,6 @@
                 </ul>
             </div>
 
-            <!-- Service 6 -->
-            <div class="bg-white border-l-4 border-cyan-400 p-8 rounded-lg shadow-lg hover:shadow-xl transition">
-                <h3 class="text-2xl font-bold mb-4 text-cyan-400">Exclusive Collections</h3>
-                <p class="text-gray-600 mb-4">
-                    Access our limited-edition seasonal collections featuring the latest in marine fashion and functional wear designs.
-                </p>
-                <ul class="space-y-2 text-gray-600">
-                    <li>✓ Seasonal collections</li>
-                    <li>✓ Limited edition pieces</li>
-                    <li>✓ Pre-order availability</li>
-                    <li>✓ Early access for members</li>
-                </ul>
-            </div>
         </div>
     </div>
 </section>
