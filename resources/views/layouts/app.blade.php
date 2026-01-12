@@ -12,7 +12,7 @@
 <body class="font-poppins bg-white text-gray-800">
     <!-- Navigation -->
     <nav class="fixed w-full top-0 z-50 bg-gray-900 shadow-md">
-        <div class="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center overflow-hidden" style="height: 72px;">
+        <div class="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center" style="height: 72px;">
             <a href="{{ route('home') }}" class="flex items-center gap-2" style="color: #F5D5B8;">
                 <img src="{{ asset('seawear_logo_white.svg') }}" alt="Seawear Studio Logo" class="h-32 w-32" />
             </a>
@@ -22,17 +22,17 @@
                 <li><a href="{{ route('prices') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Prices</a></li>
                 <li><a href="{{ route('contact') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Contact</a></li>
             </ul>
-            <div class="md:hidden">
-                <button id="menu-btn" style="color: #F5D5B8;">☰</button>
+            <div class="md:hidden flex items-center">
+                <button id="menu-btn" class="text-2xl cursor-pointer p-2" style="color: #F5D5B8;">☰</button>
             </div>
         </div>
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-gray-800">
-            <ul class="flex flex-col space-y-4 p-6">
-                <li><a href="{{ route('home') }}" class="transition-all duration-300 pb-2 border-l-4 border-transparent pl-0" style="color: #F5D5B8; display: inline-block;" onmouseover="this.style.borderLeftColor='#F5D5B8'; this.style.paddingLeft='16px'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 8px rgba(245,213,184,0.6)';" onmouseout="this.style.borderLeftColor='transparent'; this.style.paddingLeft='0px'; this.style.color='#F5D5B8'; this.style.textShadow='none';">Home</a></li>
-                <li><a href="{{ route('services') }}" class="transition-all duration-300 pb-2 border-l-4 border-transparent pl-0" style="color: #F5D5B8; display: inline-block;" onmouseover="this.style.borderLeftColor='#F5D5B8'; this.style.paddingLeft='16px'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 8px rgba(245,213,184,0.6)';" onmouseout="this.style.borderLeftColor='transparent'; this.style.paddingLeft='0px'; this.style.color='#F5D5B8'; this.style.textShadow='none';">Services</a></li>
-                <li><a href="{{ route('prices') }}" class="transition-all duration-300 pb-2 border-l-4 border-transparent pl-0" style="color: #F5D5B8; display: inline-block;" onmouseover="this.style.borderLeftColor='#F5D5B8'; this.style.paddingLeft='16px'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 8px rgba(245,213,184,0.6)';" onmouseout="this.style.borderLeftColor='transparent'; this.style.paddingLeft='0px'; this.style.color='#F5D5B8'; this.style.textShadow='none';">Prices</a></li>
-                <li><a href="{{ route('contact') }}" class="transition-all duration-300 pb-2 border-l-4 border-transparent pl-0" style="color: #F5D5B8; display: inline-block;" onmouseover="this.style.borderLeftColor='#F5D5B8'; this.style.paddingLeft='16px'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 8px rgba(245,213,184,0.6)';" onmouseout="this.style.borderLeftColor='transparent'; this.style.paddingLeft='0px'; this.style.color='#F5D5B8'; this.style.textShadow='none';">Contact</a></li>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 absolute w-full top-full left-0 z-40" style="display: none;">
+            <ul class="flex flex-col space-y-0 p-6">
+                <li><a href="{{ route('home') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Home</a></li>
+                <li><a href="{{ route('services') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Services</a></li>
+                <li><a href="{{ route('prices') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Prices</a></li>
+                <li><a href="{{ route('contact') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -98,8 +98,34 @@
 
     <script>
         // Mobile menu toggle
-        document.getElementById('menu-btn').addEventListener('click', function() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Toggle the display directly
+            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                mobileMenu.style.display = 'block';
+            } else {
+                mobileMenu.style.display = 'none';
+            }
+        });
+        
+        // Close menu when clicking on a link
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.style.display = 'none';
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (mobileMenu && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                mobileMenu.style.display = 'none';
+            }
         });
     </script>
 </body>

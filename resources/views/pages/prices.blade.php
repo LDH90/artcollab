@@ -16,7 +16,7 @@
     <div class="max-w-7xl mx-auto">
         
         <!-- Stepper Progress -->
-        <div class="mb-12 max-w-md mx-auto">
+        <div class="mb-12 max-w-2xl mx-auto">
             <div class="flex justify-between items-center mb-8">
                 <!-- Step 1 -->
                 <div class="flex flex-col items-center flex-1">
@@ -46,13 +46,11 @@
                             <label class="block text-lg font-bold text-gray-800 mb-4">Select Your Product</label>
                             <select id="productSelect" name="productSelect" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
                                 <option value="">Choose a product...</option>
-                                <option value="tshirt-short">T-Shirt Cotton Short Sleeve - €35</option>
-                                <option value="tshirt-long">T-Shirt Cotton Long Sleeve - €40</option>
-                                <option value="polo-short">Polo Short Sleeve - €40</option>
-                                <option value="polo-long">Polo Long Sleeve - €45</option>
-                                <option value="sweater">Heavy Sweater (Winter Quality) - €50</option>
-                                <option value="hoodie">Hoodie - €55</option>
-                                <option value="cap">Baseball Cap - €45</option>
+                                @forelse($products as $product)
+                                    <option value="{{ $product->slug }}">{{ $product->name }} - €{{ number_format($product->price, 2) }}</option>
+                                @empty
+                                    <option disabled>No products available</option>
+                                @endforelse
                             </select>
                         </div>
 
@@ -217,22 +215,14 @@
     <div class="max-w-5xl mx-auto">
         <h2 class="text-3xl font-bold text-gray-800 mb-8">💰 Volume Discount</h2>
         <div class="grid md:grid-cols-4 gap-6">
-            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-                <p class="font-bold text-gray-800 mb-2">8-19 Items</p>
-                <p class="text-3xl font-bold text-green-600">10% OFF</p>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-                <p class="font-bold text-gray-800 mb-2">20-49 Items</p>
-                <p class="text-3xl font-bold text-green-600">20% OFF</p>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-                <p class="font-bold text-gray-800 mb-2">50-99 Items</p>
-                <p class="text-3xl font-bold text-green-600">30% OFF</p>
-            </div>
-            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-                <p class="font-bold text-gray-800 mb-2">100+ Items</p>
-                <p class="text-3xl font-bold text-green-600">40% OFF</p>
-            </div>
+            @forelse($volumeDiscounts as $discount)
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                    <p class="font-bold text-gray-800 mb-2">{{ $discount->label }}</p>
+                    <p class="text-3xl font-bold text-green-600">{{ $discount->discount_percent }}% OFF</p>
+                </div>
+            @empty
+                <p class="text-gray-600">No volume discounts available</p>
+            @endforelse
         </div>
     </div>
 </section>
@@ -249,15 +239,9 @@
 </section>
 
 <script>
-    const products = {
-        'tshirt-short': { name: 'T-Shirt Cotton Short Sleeve', price: 35 },
-        'tshirt-long': { name: 'T-Shirt Cotton Long Sleeve', price: 40 },
-        'polo-short': { name: 'Polo Short Sleeve', price: 40 },
-        'polo-long': { name: 'Polo Long Sleeve', price: 45 },
-        'sweater': { name: 'Heavy Sweater (Winter Quality)', price: 50 },
-        'hoodie': { name: 'Hoodie', price: 55 },
-        'cap': { name: 'Baseball Cap', price: 45 }
-    };
+    const products = @json($products->mapWithKeys(fn($p) => [$p->slug => ['name' => $p->name, 'price' => (float)$p->price]])->all());
+
+    const volumeDiscounts = @json($volumeDiscounts->toArray());
 
     const designPrices = {
         'small': 5,
@@ -265,6 +249,23 @@
     };
 
     let designs = [];
+
+    // Function to get discount percentage based on quantity
+    function getDiscountPercent(qty) {
+        let discountPercent = 0;
+        
+        for (const discount of volumeDiscounts) {
+            if (qty >= discount.min_quantity) {
+                if (discount.max_quantity === null || qty <= discount.max_quantity) {
+                    discountPercent = discount.discount_percent;
+                } else if (discount.max_quantity === null) {
+                    discountPercent = discount.discount_percent;
+                }
+            }
+        }
+        
+        return discountPercent;
+    }
 
     const productSelect = document.getElementById('productSelect');
     const quantity = document.getElementById('quantity');
@@ -290,18 +291,9 @@
         const designCost = designs.reduce((sum, d) => sum + d.price, 0);
         const subtotal = (productPrice * qty) + (designCost * qty);
 
-        // Calculate discount
+        // Calculate discount using dynamic discounts
         let discount = 0;
-        let discountPercent = 0;
-        if (qty >= 8 && qty < 20) {
-            discountPercent = 10;
-        } else if (qty >= 20 && qty < 50) {
-            discountPercent = 20;
-        } else if (qty >= 50 && qty < 100) {
-            discountPercent = 30;
-        } else if (qty >= 100) {
-            discountPercent = 40;
-        }
+        let discountPercent = getDiscountPercent(qty);
 
         discount = (subtotal * discountPercent) / 100;
         const total = subtotal - discount;
@@ -384,6 +376,11 @@
         document.getElementById('step2Indicator').classList.add('bg-blue-600', 'text-white');
         document.getElementById('line1-2').classList.remove('bg-gray-300');
         document.getElementById('line1-2').classList.add('bg-green-600');
+        
+        // Scroll to the form with delay
+        setTimeout(() => {
+            document.getElementById('step2Content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
     }
 
     // Fill hidden fields before form submission
@@ -394,17 +391,7 @@
         const designCost = designs.reduce((sum, d) => sum + d.price, 0);
         const subtotal = (productPrice * qty) + (designCost * qty);
 
-        let discountPercent = 0;
-        if (qty >= 8 && qty < 20) {
-            discountPercent = 10;
-        } else if (qty >= 20 && qty < 50) {
-            discountPercent = 20;
-        } else if (qty >= 50 && qty < 100) {
-            discountPercent = 30;
-        } else if (qty >= 100) {
-            discountPercent = 40;
-        }
-
+        const discountPercent = getDiscountPercent(qty);
         const discount = (subtotal * discountPercent) / 100;
         const total = subtotal - discount;
 
@@ -441,17 +428,7 @@
             const designCost = designs.reduce((sum, d) => sum + d.price, 0);
             const subtotal = (productPrice * qty) + (designCost * qty);
 
-            let discountPercent = 0;
-            if (qty >= 8 && qty < 20) {
-                discountPercent = 10;
-            } else if (qty >= 20 && qty < 50) {
-                discountPercent = 20;
-            } else if (qty >= 50 && qty < 100) {
-                discountPercent = 30;
-            } else if (qty >= 100) {
-                discountPercent = 40;
-            }
-
+            const discountPercent = getDiscountPercent(qty);
             const discount = (subtotal * discountPercent) / 100;
             const total = subtotal - discount;
 

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Models\Product;
+use App\Models\VolumeDiscount;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,7 +18,10 @@ Route::get('/services', function () {
 })->name('services');
 
 Route::get('/prices', function () {
-    return view('pages.prices');
+    return view('pages.prices', [
+        'products' => Product::where('active', true)->get(),
+        'volumeDiscounts' => VolumeDiscount::where('active', true)->orderBy('min_quantity')->get()
+    ]);
 })->name('prices');
 
 Route::get('/contact', function () {
