@@ -132,11 +132,12 @@
 
                     <!-- Request Type Field -->
                     <div>
-                        <label for="request_type" class="block text-gray-700 font-semibold mb-2">Request Type</label>
+                        <label for="request_type" class="block text-gray-700 font-semibold mb-2">Request Type *</label>
                         <select 
                             id="request_type" 
                             name="request_type"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
+                            required
                         >
                             <option value="">Select a request type</option>
                             <option value="custom-design" {{ old('request_type') == 'custom-design' ? 'selected' : '' }}>Custom Design</option>

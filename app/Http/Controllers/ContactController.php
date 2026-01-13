@@ -13,6 +13,7 @@ class ContactController extends Controller
 {
     public function store(Request $request)
     {
+
         $validated = $request->validate([
             'name' => 'nullable|string|max:255',
             'email' => 'nullable|email|max:255',
@@ -52,7 +53,7 @@ class ContactController extends Controller
                 'email' => $validated['email'] ?? '',
                 'phone' => $validated['phone'] ?? '',
                 'message' => 'Quote Request from Pricing Calculator',
-                'request_type' => 'quote_request',
+                'request_type' => 'custom-design',
                 'status' => 'pending',
                 'order_details' => $orderDetails,
             ]);
@@ -63,7 +64,7 @@ class ContactController extends Controller
                 'email' => 'required|email|max:255',
                 'phone' => 'required|string|max:20',
                 'message' => 'required|string|max:1000',
-                'request_type' => 'nullable|string',
+                'request_type' => 'required|string|in:custom-design,consultation,bulk-order,other',
                 'g-recaptcha-response' => 'required',
             ]);
 
@@ -115,13 +116,13 @@ class ContactController extends Controller
             'total' => $validated['total'],
         ];
 
-        // Create the pricing order request
+        // Create the  order request
         $clientRequest = ClientRequest::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],
             'message' => 'Custom Order Request from Pricing Calculator',
-            'request_type' => 'pricing_order',
+            'request_type' => 'custom-design',
             'status' => 'pending',
             'order_details' => $orderDetails,
         ]);
@@ -130,6 +131,6 @@ class ContactController extends Controller
         Mail::queue(new ClientRequestReceived($clientRequest));
         Mail::queue(new AdminNotificationNewRequest($clientRequest));
 
-        return redirect()->route('home')->with('success', 'Order submitted successfully! We will contact you shortly.');
+        return redirect()->route('thank-you')->with('success', 'Order submitted successfully! We will contact you shortly.');
     }
 }

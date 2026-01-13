@@ -45,14 +45,9 @@ class ClientRequestForm
                             ->label('Request Type')
                             ->options([
                                 'custom-design' => 'Custom Design',
-                                'consultation' => 'Consultation',
-                                'bulk-order' => 'Bulk Order',
-                                'quote_request' => 'Quote Request',
-                                'pricing_order' => 'Pricing Order',
-                                'other' => 'Other',
                             ])
-                            ->placeholder('Select a request type')
-                            ->nullable()
+                            ->default('custom-design')
+                            ->dehydrated()
                     ]),
 
                 Section::make('Request Details')

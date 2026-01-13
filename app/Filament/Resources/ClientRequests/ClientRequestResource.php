@@ -20,7 +20,23 @@ class ClientRequestResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Client Requests';
+
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        return parent::getEloquentQuery()
+            ->where('request_type', '=', 'custom-design');
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) static::getModel()::query()
+            ->where('request_type', '=', 'custom-design')
+            ->where('status', 'pending')
+            ->count();
+    }
 
     public static function form(Schema $schema): Schema
     {

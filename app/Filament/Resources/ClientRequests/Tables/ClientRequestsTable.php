@@ -40,15 +40,10 @@ class ClientRequestsTable
                     ->sortable()
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'custom-design' => 'info',
-                        'consultation' => 'success',
-                        'bulk-order' => 'warning',
-                        'quote_request' => 'warning',
                         'pricing_order' => 'info',
-                        'other' => 'gray',
                         default => 'primary',
                     })
-                    ->formatStateUsing(fn (string $state): string => ucfirst(str_replace('-', ' ', str_replace('_', ' ', $state))))
+                    ->formatStateUsing(fn (string $state): string => 'Custom Design')
                     ->icon('heroicon-o-tag'),
                 TextColumn::make('order_details.product')
                     ->label('Product')
@@ -93,15 +88,6 @@ class ClientRequestsTable
                         'completed' => 'Completed',
                     ])
                     ->indicator('Status'),
-                SelectFilter::make('request_type')
-                    ->label('Filter by Request Type')
-                    ->options([
-                        'custom-design' => 'Custom Design',
-                        'consultation' => 'Consultation',
-                        'bulk-order' => 'Bulk Order',
-                        'other' => 'Other',
-                    ])
-                    ->indicator('Type'),
             ])
             ->recordActions([
                 EditAction::make()
