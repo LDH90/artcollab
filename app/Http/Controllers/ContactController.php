@@ -104,7 +104,22 @@ class ContactController extends Controller
             'subtotal' => 'required|numeric',
             'discount' => 'nullable|numeric',
             'total' => 'required|numeric',
+            'g-recaptcha-response' => 'required',
         ]);
+
+        // Verify reCAPTCHA (only in production)
+        if (env('APP_ENV') === 'production') {
+            $recaptchaResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => env('RECAPTCHA_SECRET_KEY'),
+                'response' => $request->input('g-recaptcha-response'),
+            ]);
+
+            $recaptchaData = $recaptchaResponse->json();
+
+            if (!$recaptchaData['success'] || ($recaptchaData['score'] ?? 1) < 0.5) {
+                return redirect()->back()->withErrors(['g-recaptcha-response' => 'reCAPTCHA verification failed. Please try again.'])->withInput();
+            }
+        }
 
         // Create order details
         $orderDetails = [

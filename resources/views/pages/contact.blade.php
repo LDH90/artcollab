@@ -169,7 +169,7 @@
 
                 <!-- reCAPTCHA -->
                 <div class="flex justify-center mb-6">
-                    <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+                    <div class="g-recaptcha" data-sitekey="{{ \App\Models\Settings::getData('recaptcha_site_key') ?? '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' }}"></div>
                 </div>
                 @error('g-recaptcha-response')
                     <p class="text-red-600 text-sm mt-1 text-center">{{ $message }}</p>
@@ -325,4 +325,7 @@
         <p class="text-lg mb-8">Call us at {{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }} or email {{ \App\Models\Settings::getData('email') ?? 'hello@seawear.studio' }}</p>
     </div>
 </section>
+
+<!-- Chat Widget Robot -->
+<x-chat-widget />
 @endsection

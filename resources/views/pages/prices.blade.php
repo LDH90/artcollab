@@ -3,6 +3,9 @@
 @section('title', 'Pricing | Seawear Studio')
 
 @section('content')
+<!-- reCAPTCHA Script -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
 <!-- Hero Section -->
 <section class="bg-gray-900 text-white py-20 px-6">
     <div class="max-w-7xl mx-auto text-center">
@@ -129,6 +132,11 @@
                             <input type="hidden" id="orderSubtotal" name="subtotal">
                             <input type="hidden" id="orderDiscount" name="discount">
                             <input type="hidden" id="orderTotal" name="total">
+
+                            <!-- reCAPTCHA -->
+                            <div class="flex justify-center mb-6">
+                                <div class="g-recaptcha" data-sitekey="{{ \App\Models\Settings::getData('recaptcha_site_key') ?? '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' }}"></div>
+                            </div>
 
                             <!-- Navigation Buttons -->
                             <div class="flex gap-3 mt-8">
@@ -452,4 +460,6 @@
 
 </script>
 
+<!-- Chat Widget Robot -->
+<x-chat-widget />
 @endsection
