@@ -135,7 +135,7 @@
 
                             <!-- reCAPTCHA -->
                             <div class="flex justify-center mb-6">
-                                <div class="g-recaptcha" data-sitekey="{{ \App\Models\Settings::getData('recaptcha_site_key') ?? '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' }}"></div>
+                                <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                             </div>
 
                             <!-- Navigation Buttons -->
