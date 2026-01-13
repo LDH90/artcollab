@@ -325,7 +325,4 @@
         <p class="text-lg mb-8">Call us at {{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }} or email {{ \App\Models\Settings::getData('email') ?? 'hello@seawear.studio' }}</p>
     </div>
 </section>
-
-<!-- Chat Widget Robot -->
-<x-chat-widget />
 @endsection

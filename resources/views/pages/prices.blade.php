@@ -459,7 +459,4 @@
     }
 
 </script>
-
-<!-- Chat Widget Robot -->
-<x-chat-widget />
 @endsection
