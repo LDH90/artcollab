@@ -60,7 +60,7 @@
     <div 
         id="chat-window" 
         class="absolute bottom-20 right-0 w-[28rem] h-[28rem] bg-white rounded-lg shadow-2xl flex flex-col overflow-hidden"
-        style="display: none !important;"
+        style="display: none !important; max-width: calc(100vw - 2rem);"
     >
         <!-- Header -->
         <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-4 flex justify-between items-center">
