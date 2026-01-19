@@ -22,7 +22,7 @@
         <div class="max-w-7xl mx-auto text-center px-6">
             <h1 class="text-5xl md:text-6xl font-bold mb-6 font-playfair text-white">Function Meets Style on the Water</h1>
             <p class="text-xl md:text-2xl mb-8 text-white">Custom marine wear crafted for sailors, boat owners, and yacht crews</p>
-            <a href="{{ route('contact') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
+            <a href="{{ route('prices') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
                 Start Your Order
             </a>
         </div>
