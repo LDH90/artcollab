@@ -8,6 +8,25 @@
     <div class="max-w-7xl mx-auto text-center">
         <h1 class="text-5xl font-bold mb-6 font-playfair">Our Services</h1>
         <p class="text-xl">Comprehensive custom marine wear solutions for every need</p>
+        <b class="text-xl mt-6 block">Bring your idea to life</b>
+    </div>
+</section>
+
+<!-- Introduction Section -->
+<section class="py-20 px-6 bg-gradient-to-b from-blue-50 to-white">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white p-12 rounded-xl shadow-lg border-l-4 border-blue-600">
+            <p class="text-2xl font-bold text-gray-900 leading-relaxed mb-8">
+                At Seawear Studio, we believe in unlimited creativity.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                Do you have an idea you'd like to turn into a design, or a graphic file that needs adjustment?
+                Choose your product, share your vision, and let our team handle the rest.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                We offer a wide range of <span class="font-semibold text-blue-600">T-shirts, long-sleeve shirts, sweatshirts, hoodies, and more</span>, in various colors, sizes, and fits.
+            </p>
+        </div>
     </div>
 </section>
 

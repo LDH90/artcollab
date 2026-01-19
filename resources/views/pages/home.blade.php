@@ -8,20 +8,26 @@
     <!-- Carousel Container -->
     <div class="absolute inset-0 overflow-hidden" style="background-attachment: fixed;">
         <!-- Overlay -->
-        <div class="absolute inset-0 bg-black/35 z-10"></div>
+        <div class="absolute inset-0 bg-black/15 z-10"></div>
+        
+        <!-- Additional Dark Overlay for Shirts Image -->
+        <div id="shirts-overlay" class="absolute inset-0 bg-black/30 z-10 opacity-0 transition-opacity duration-1000"></div>
         
         <!-- Image 1 -->
         <img id="carousel-img-0" src="/images/herobannerseawear.jpeg" alt="Hero Banner 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
         
         <!-- Image 2 -->
         <img id="carousel-img-1" src="/images/herobannerseawear2.jpeg" alt="Hero Banner 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+        
+        <!-- Image 3 -->
+        <img id="carousel-img-2" src="/images/combined-shirts.png" alt="Hero Banner 3" class="absolute inset-0 w-full h-full object-scale-down transition-opacity duration-1000 opacity-0 bg-gray-900" style="max-height: 70%; margin: auto;">
     </div>
     
     <!-- Content -->
-    <div class="absolute inset-0 flex items-center justify-center z-20">
+    <div id="hero-content" class="absolute inset-0 flex items-center justify-center z-20">
         <div class="max-w-7xl mx-auto text-center px-6">
-            <h1 class="text-5xl md:text-6xl font-bold mb-6 font-playfair text-white">Function Meets Style on the Water</h1>
-            <p class="text-xl md:text-2xl mb-8 text-white">Custom marine wear crafted for sailors, boat owners, and yacht crews</p>
+            <h1 id="hero-title" class="text-5xl md:text-6xl font-bold mb-6 font-playfair text-white drop-shadow-lg" style="text-shadow: 0 4px 6px rgba(0,0,0,0.5);">Function Meets Style on the Water</h1>
+            <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 text-white drop-shadow-lg" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">Custom marine wear crafted for sailors, boat owners, and yacht crews</p>
             <a href="{{ route('prices') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
                 Start Your Order
             </a>
@@ -32,16 +38,20 @@
     <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
         <button id="dot-0" class="w-3 h-3 rounded-full transition bg-white cursor-pointer" onclick="goToSlide(0)"></button>
         <button id="dot-1" class="w-3 h-3 rounded-full transition bg-white/50 cursor-pointer" onclick="goToSlide(1)"></button>
+        <button id="dot-2" class="w-3 h-3 rounded-full transition bg-white/50 cursor-pointer" onclick="goToSlide(2)"></button>
     </div>
 </section>
 
 <script>
-let currentSlide = 0;
-const totalSlides = 2;
+let currentSlide = 0; // Start with first image
+const totalSlides = 3;
+const slideDurations = [4200, 4200, 5000]; // Image 3 (index 2) shows for 5 seconds
 
 function showSlide(n) {
     const images = document.querySelectorAll('[id^="carousel-img-"]');
     const dots = document.querySelectorAll('[id^="dot-"]');
+    const shirtsOverlay = document.getElementById('shirts-overlay');
+    const heroContent = document.getElementById('hero-content');
     
     images.forEach((img, index) => {
         img.classList.remove('opacity-100');
@@ -57,23 +67,38 @@ function showSlide(n) {
     images[n].classList.add('opacity-100');
     dots[n].classList.remove('bg-white/50');
     dots[n].classList.add('bg-white');
+    
+    // Hide content for shirts image (index 2), show for others
+    if (n === 2) {
+        shirtsOverlay.classList.remove('opacity-0');
+        shirtsOverlay.classList.add('opacity-100');
+        heroContent.classList.add('opacity-0', 'pointer-events-none');
+    } else {
+        shirtsOverlay.classList.remove('opacity-100');
+        shirtsOverlay.classList.add('opacity-0');
+        heroContent.classList.remove('opacity-0', 'pointer-events-none');
+    }
 }
 
 function goToSlide(n) {
     currentSlide = n;
     showSlide(currentSlide);
+    scheduleNextSlide();
 }
 
 function nextSlide() {
     currentSlide = (currentSlide + 1) % totalSlides;
     showSlide(currentSlide);
+    scheduleNextSlide();
 }
 
-// Auto-advance carousel every 4.2 seconds
-setInterval(nextSlide, 4200);
+function scheduleNextSlide() {
+    setTimeout(nextSlide, slideDurations[currentSlide]);
+}
 
 // Initialize
 showSlide(currentSlide);
+scheduleNextSlide();
 </script>
 
 
@@ -120,10 +145,8 @@ SeaWear Studio was created with a simple and clear purpose: to offer reliable cl
                     <!-- Content -->
                     <div class="p-8 flex flex-col justify-center">
                         <p class="text-gray-700 leading-relaxed text-xl">
-At SeaWear Studio, we create personalized marine-themed apparel for sailors, boat owners, and sea lovers. Our work includes the production of seawear and custom garments designed to meet both functional and aesthetic needs.
-
-Each piece is carefully produced and printed using high-quality materials made to last through sun, salt, and sea. From basic essentials to customized apparel with logos and prints, we focus on clean finishes, consistent quality, and reliable results from concept to final production.                    </div>
-                </div>
+At SeaWear Studio, we design personalized marine-themed apparel for sailors, boat owners, and sea lovers. Each piece is carefully crafted with high-quality materials built to withstand sun, salt, and sea, combining functionality with style.
+From essential basics to garments with custom designs and prints, we focus on clean finishes, consistent quality, and reliable results from concept to final production, ensuring every item is made to be uniquely different.   </div>
             </div>
         </div>
     </div>
@@ -136,22 +159,22 @@ Each piece is carefully produced and printed using high-quality materials made t
         
         <div class="grid md:grid-cols-4 gap-8">
             <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
-                <div class="text-6xl mb-4 text-center">✨</div>
+                <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center text-3xl">🎨</div>
                 <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Custom Design</h3>
                 <p class="text-gray-600 text-center leading-relaxed">Personalized designs tailored to your preferences</p>
             </div>
             <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
-                <div class="text-6xl mb-4 text-center">🔨</div>
+                <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center text-3xl">⭐</div>
                 <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Quality Crafted</h3>
                 <p class="text-gray-600 text-center leading-relaxed">Premium materials and expert craftsmanship</p>
             </div>
             <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
-                <div class="text-6xl mb-4 text-center">💨</div>
+                <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center text-3xl">⚡</div>
                 <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Fast Delivery</h3>
                 <p class="text-gray-600 text-center leading-relaxed">Quick turnaround without compromising quality</p>
             </div>
             <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:scale-105">
-                <div class="text-6xl mb-4 text-center">🌍</div>
+                <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center text-3xl">🌊</div>
                 <h3 class="text-2xl font-bold mb-3 text-blue-600 text-center">Sea-Inspired</h3>
                 <p class="text-gray-600 text-center leading-relaxed">Designs inspired by sun, salt, and sea</p>
             </div>

@@ -214,8 +214,10 @@
                     <span class="text-xl text-gray-500">+</span>
                 </summary>
                 <div class="px-6 pb-6 pt-0 text-gray-600 border-t border-gray-200">
-                    <p class="mb-3">Price is calculated by adding the product price and the number of design and the sizes of the logo (big logo, small logo). We charge a fixed printing price per size.</p>
-                    <p>It doesn't matter how many colors and designs you choose or whether you personalize each item with names & numbers. For elaborate processes such as embroidery there are one-time additional costs for preparation.</p>
+                    <p class="mb-3">
+                        The total price is calculated based on the product price, the number of designs, and the measurements of each design: small designs (up to 10 cm) and large designs (over 10 cm )
+For elaborate processes such as embroidery there are one-time additional costs for preparation.
+                    </p>
                 </div>
             </details>
 
