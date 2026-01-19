@@ -3,18 +3,78 @@
 @section('title', 'Home | Seawear Studio')
 
 @section('content')
-<!-- Hero Section -->
-<section class="bg-gradient-to-br from-blue-500 via-blue-400 to-teal-300 text-white py-32 px-6 relative overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&h=800&fit=crop&q=80'); background-size: cover; background-position: center; background-attachment: fixed;">
-    <!-- Overlay for better text readability -->
-    <div class="absolute inset-0 bg-black/35"></div>
-    <div class="max-w-7xl mx-auto text-center relative z-10">
-        <h1 class="text-5xl md:text-6xl font-bold mb-6 font-playfair">Function Meets Style on the Water</h1>
-        <p class="text-xl md:text-2xl mb-8">Custom marine wear crafted for sailors, boat owners, and yacht crews</p>
-        <a href="{{ route('contact') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
-            Start Your Order
-        </a>
+<!-- Hero Section with Carousel -->
+<section class="relative overflow-hidden py-32 px-6" style="height: 620px; background-attachment: fixed;">
+    <!-- Carousel Container -->
+    <div class="absolute inset-0 overflow-hidden" style="background-attachment: fixed;">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/35 z-10"></div>
+        
+        <!-- Image 1 -->
+        <img id="carousel-img-0" src="/images/herobannerseawear.jpeg" alt="Hero Banner 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+        
+        <!-- Image 2 -->
+        <img id="carousel-img-1" src="/images/herobannerseawear2.jpeg" alt="Hero Banner 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+    </div>
+    
+    <!-- Content -->
+    <div class="absolute inset-0 flex items-center justify-center z-20">
+        <div class="max-w-7xl mx-auto text-center px-6">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 font-playfair text-white">Function Meets Style on the Water</h1>
+            <p class="text-xl md:text-2xl mb-8 text-white">Custom marine wear crafted for sailors, boat owners, and yacht crews</p>
+            <a href="{{ route('contact') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
+                Start Your Order
+            </a>
+        </div>
+    </div>
+    
+    <!-- Carousel Indicators -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
+        <button id="dot-0" class="w-3 h-3 rounded-full transition bg-white cursor-pointer" onclick="goToSlide(0)"></button>
+        <button id="dot-1" class="w-3 h-3 rounded-full transition bg-white/50 cursor-pointer" onclick="goToSlide(1)"></button>
     </div>
 </section>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 2;
+
+function showSlide(n) {
+    const images = document.querySelectorAll('[id^="carousel-img-"]');
+    const dots = document.querySelectorAll('[id^="dot-"]');
+    
+    images.forEach((img, index) => {
+        img.classList.remove('opacity-100');
+        img.classList.add('opacity-0');
+    });
+    
+    dots.forEach((dot, index) => {
+        dot.classList.remove('bg-white');
+        dot.classList.add('bg-white/50');
+    });
+    
+    images[n].classList.remove('opacity-0');
+    images[n].classList.add('opacity-100');
+    dots[n].classList.remove('bg-white/50');
+    dots[n].classList.add('bg-white');
+}
+
+function goToSlide(n) {
+    currentSlide = n;
+    showSlide(currentSlide);
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    showSlide(currentSlide);
+}
+
+// Auto-advance carousel every 4.2 seconds
+setInterval(nextSlide, 4200);
+
+// Initialize
+showSlide(currentSlide);
+</script>
 
 
 <!-- Featured Works Section -->
