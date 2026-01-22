@@ -20,7 +20,7 @@
             <ul class="hidden md:flex space-x-8">
                 <li><a href="{{ route('home') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Home</a></li>
                 <li><a href="{{ route('services') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Services</a></li>
-                <li><a href="{{ route('prices') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Prices</a></li>
+                <li><a href="{{ route('products') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Products</a></li>
                 <li><a href="{{ route('contact') }}" class="transition-all duration-300 pb-2 border-b-2 border-transparent" style="color: #F5D5B8;" onmouseover="this.style.borderBottomColor='#F5D5B8'; this.style.color='#FFFFFF'; this.style.textShadow='0 0 10px rgba(245,213,184,0.5)'; this.style.transform='scale(1.1)';" onmouseout="this.style.borderBottomColor='transparent'; this.style.color='#F5D5B8'; this.style.textShadow='none'; this.style.transform='scale(1)';">Contact</a></li>
             </ul>
             <div class="md:hidden flex items-center">
@@ -32,7 +32,7 @@
             <ul class="flex flex-col space-y-0 p-6">
                 <li><a href="{{ route('home') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Home</a></li>
                 <li><a href="{{ route('services') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Services</a></li>
-                <li><a href="{{ route('prices') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Prices</a></li>
+                <li><a href="{{ route('products') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Products</a></li>
                 <li><a href="{{ route('contact') }}" class="block w-full py-3 text-lg" style="color: #F5D5B8;">Contact</a></li>
             </ul>
         </div>

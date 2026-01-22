@@ -8,7 +8,11 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\BadgeColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 
 class ProductsTable
 {
@@ -16,28 +20,47 @@ class ProductsTable
     {
         return $table
             ->columns([
+                ImageColumn::make('image')
+                    ->label('Image')
+                    ->size(50)
+                    ->circular(),
+
                 TextColumn::make('name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->weight('bold'),
                 
                 TextColumn::make('slug')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 
                 TextColumn::make('price')
                     ->money('EUR')
-                    ->sortable(),
-                
-                TextColumn::make('description')
+                    ->sortable()
+                    ->alignment('right'),
+
+                TextColumn::make('short_description')
+                    ->label('Description')
                     ->limit(50)
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                IconColumn::make('customizable')
+                    ->boolean()
+                    ->label('Customizable')
+                    ->toggleable(),
                 
                 BadgeColumn::make('active')
                     ->getStateUsing(fn($record) => $record->active ? 'Active' : 'Inactive')
                     ->color(fn($state) => $state === 'Active' ? 'success' : 'danger'),
             ])
             ->filters([
-                //
+                TernaryFilter::make('active')
+                    ->label('Status'),
+
+                TernaryFilter::make('customizable')
+                    ->label('Customizable'),
             ])
             ->recordActions([
                 ViewAction::make(),

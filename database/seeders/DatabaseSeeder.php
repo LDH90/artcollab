@@ -22,22 +22,7 @@ class DatabaseSeeder extends Seeder
         $this->call(SettingsSeeder::class);
 
         // Seed products
-        $products = [
-            ['name' => 'T-Shirt Cotton Short Sleeve', 'slug' => 'tshirt-short', 'price' => 35, 'description' => 'Comfortable cotton t-shirt with short sleeves'],
-            ['name' => 'T-Shirt Cotton Long Sleeve', 'slug' => 'tshirt-long', 'price' => 40, 'description' => 'Premium cotton t-shirt with long sleeves'],
-            ['name' => 'Polo Short Sleeve', 'slug' => 'polo-short', 'price' => 40, 'description' => 'Classic polo shirt with short sleeves'],
-            ['name' => 'Polo Long Sleeve', 'slug' => 'polo-long', 'price' => 45, 'description' => 'Professional polo shirt with long sleeves'],
-            ['name' => 'Heavy Sweater (Winter Quality)', 'slug' => 'sweater', 'price' => 50, 'description' => 'Warm and durable winter sweater'],
-            ['name' => 'Hoodie', 'slug' => 'hoodie', 'price' => 55, 'description' => 'Comfortable hoodie for any season'],
-            ['name' => 'Baseball Cap', 'slug' => 'cap', 'price' => 45, 'description' => 'Classic baseball cap with adjustable fit'],
-        ];
-
-        foreach ($products as $product) {
-            Product::firstOrCreate(
-                ['slug' => $product['slug']],
-                $product
-            );
-        }
+        $this->call(ProductSeeder::class);
 
         // Seed volume discounts
         $discounts = [
