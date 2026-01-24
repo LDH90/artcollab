@@ -37,6 +37,80 @@
     </tr>
 </table>
 
+@if($clientRequest->order_details)
+    <h2>📦 Order Details</h2>
+    
+    @php
+        $orderDetails = $clientRequest->order_details;
+    @endphp
+    
+    <table style="width: 100%; margin: 15px 0; border-collapse: collapse;">
+        @if(!empty($orderDetails['product']))
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb; width: 35%;"><strong>Product:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ $orderDetails['product'] }}</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['color']) && $orderDetails['color'] !== 'Not selected')
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Color:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="display: inline-block; padding: 4px 10px; background-color: #f0f9ff; border-left: 4px solid {{ $orderDetails['color'] === 'Not selected' ? '#d1d5db' : $orderDetails['color'] }}; border-radius: 4px;">
+                        {{ $orderDetails['color'] }}
+                    </span>
+                </td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['size']) && $orderDetails['size'] !== 'Not selected')
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Size:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">
+                    <span style="display: inline-block; padding: 4px 10px; background-color: #f3f4f6; border-radius: 4px; font-weight: 500;">
+                        {{ $orderDetails['size'] }}
+                    </span>
+                </td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['quantity']))
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Quantity:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ $orderDetails['quantity'] }} unit(s)</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['subtotal']))
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Subtotal:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">€{{ number_format((float)$orderDetails['subtotal'], 2) }}</td>
+            </tr>
+        @endif
+        
+        @if(isset($orderDetails['discount']) && $orderDetails['discount'] > 0)
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Volume Discount:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb; color: #16a34a; font-weight: 500;">-€{{ number_format((float)$orderDetails['discount'], 2) }}</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['total']))
+            <tr style="background-color: #f0fdf4;">
+                <td style="padding: 12px; border-bottom: 2px solid #16a34a;"><strong style="font-size: 15px;">💰 Total Amount:</strong></td>
+                <td style="padding: 12px; border-bottom: 2px solid #16a34a;"><strong style="color: #16a34a; font-size: 18px;">€{{ number_format((float)$orderDetails['total'], 2) }}</strong></td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['designs']) && count($orderDetails['designs']) > 0)
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Custom Designs:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ count($orderDetails['designs']) }} design(s) included</td>
+            </tr>
+        @endif
+    </table>
+@endif
+
 <h2>Client Message</h2>
 
 <div style="background-color: #f3f4f6; padding: 15px; border-left: 4px solid #0284c7; border-radius: 4px; margin: 15px 0;">
@@ -46,8 +120,10 @@
 <h2>Action Items</h2>
 
 <ul style="margin: 15px 0 15px 25px;">
-    <li>Review the request details</li>
+    <li>Review the order details above</li>
     <li>Follow up with the client promptly</li>
+    <li>Confirm product specifications (color, size, quantity)</li>
+    <li>Discuss design requirements and timeline</li>
     <li>Update the status as needed</li>
     <li>Mark as completed once handled</li>
 </ul>

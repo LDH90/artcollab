@@ -70,6 +70,7 @@ Route::get('/debug/products', function () {
 Route::get('/products/{product}', function (Product $product) {
     return view('pages.product-detail', [
         'product' => $product,
+        'volumeDiscounts' => VolumeDiscount::where('active', true)->orderBy('min_quantity')->get()
     ]);
 })->name('products.show');
 

@@ -30,6 +30,72 @@
     </tr>
 </table>
 
+@if($clientRequest->order_details)
+    <h2>Order Details</h2>
+    
+    @php
+        $orderDetails = $clientRequest->order_details;
+    @endphp
+    
+    <table style="width: 100%; margin: 15px 0; border-collapse: collapse;">
+        @if(!empty($orderDetails['product']))
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Product:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ $orderDetails['product'] }}</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['color']) && $orderDetails['color'] !== 'Not selected')
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Color:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ $orderDetails['color'] }}</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['size']) && $orderDetails['size'] !== 'Not selected')
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Size:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ $orderDetails['size'] }}</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['quantity']))
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Quantity:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ $orderDetails['quantity'] }} unit(s)</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['subtotal']))
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Subtotal:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">€{{ number_format((float)$orderDetails['subtotal'], 2) }}</td>
+            </tr>
+        @endif
+        
+        @if(isset($orderDetails['discount']) && $orderDetails['discount'] > 0)
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Volume Discount:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb; color: #16a34a;">-€{{ number_format((float)$orderDetails['discount'], 2) }}</td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['total']))
+            <tr style="background-color: #f0fdf4;">
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Total Amount:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong style="color: #16a34a; font-size: 16px;">€{{ number_format((float)$orderDetails['total'], 2) }}</strong></td>
+            </tr>
+        @endif
+        
+        @if(!empty($orderDetails['designs']) && count($orderDetails['designs']) > 0)
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;"><strong>Custom Designs:</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #e5e7eb;">{{ count($orderDetails['designs']) }} design(s)</td>
+            </tr>
+        @endif
+    </table>
+@endif
+
 <h2>What's Next?</h2>
 
 <p>Our team will review your request and get back to you within <strong>24 business hours</strong>. We'll contact you at the phone number or email you provided to discuss your project in detail.</p>

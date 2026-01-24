@@ -17,6 +17,8 @@ class ChatMessageResource extends Resource
 {
     protected static ?string $model = ChatMessage::class;
 
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
     protected static ?string $navigationLabel = 'Chat Messages';
@@ -103,4 +105,5 @@ class ChatMessageResource extends Resource
             'view' => ViewChatMessage::route('/{record}'),
         ];
     }
+
 }

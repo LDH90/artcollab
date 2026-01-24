@@ -10,6 +10,16 @@
                 <div class="flex-1">
                     <b> <label class="text-xs font-extrabold text-blue-700 uppercase tracking-wide">🛍️ Selected Product</label> </b>
                     <p class="text-2xl font-bold text-gray-900 mt-1">{{ $orderDetails['product'] ?? 'N/A' }}</p>
+                    @if(!empty($orderDetails['color']))
+                        <p class="text-sm text-gray-700 mt-2">
+                            🎨 <span class="font-semibold">Color:</span> {{ $orderDetails['color'] }}
+                        </p>
+                    @endif
+                    @if(!empty($orderDetails['size']))
+                        <p class="text-sm text-gray-700 mt-1">
+                            📏 <span class="font-semibold">Size:</span> {{ $orderDetails['size'] }}
+                        </p>
+                    @endif
                 </div>
                 <div class="text-3xl">🛍️</div>
             </div>
@@ -61,10 +71,7 @@
                                     📏 Size: <span class="font-medium">{{ $design['size'] === 'small' ? '≤ 10 cm (Small)' : '> 10 cm (Large)' }}</span>
                                 </p>
                             </div>
-                            <div class="text-right">
-                                <p class="text-2xl font-bold text-blue-600">€{{ number_format((float)$design['price'], 2) }}</p>
-                                <p class="text-xs text-gray-500 mt-1">per item</p>
-                            </div>
+
                         </div>
                     @endforeach
                 </div>

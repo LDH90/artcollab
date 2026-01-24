@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Products\Schemas;
 
 use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\Repeater;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -64,7 +65,29 @@ class ProductForm
                             ->directory('products')
                             ->preserveFilenames()
                             ->nullable()
-                            ->helperText('Upload product image (recommended: 500x600px)'),
+                            ->helperText('Upload main product image (recommended: 500x600px)'),
+                    ]),
+
+                Section::make('Product Images')
+                    ->schema([
+                        Repeater::make('images')
+                            ->relationship('images')
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('products')
+                                    ->preserveFilenames()
+                                    ->required()
+                                    ->columnSpanFull(),
+                            ])
+                            ->minItems(1)
+                            ->addActionLabel('Add Image')
+                            ->defaultItems(0)
+                            ->collapsible()
+                            ->collapsed()
+                            ->reorderable(true)
+                            ->helperText('Add product images that will appear in the detail page'),
                     ]),
 
                 Section::make('Customization Options')
@@ -81,8 +104,9 @@ class ProductForm
 
                         TagsInput::make('colors')
                             ->separator(',')
-                            ->placeholder('Add colors (Black, White, Red, etc.)')
-                            ->helperText('Enter colors separated by commas'),
+                            ->placeholder('Add colors (hex codes)')
+                            ->helperText('Enter hex color codes separated by commas (e.g., #ef4444,#3b82f6,#000000)')
+                            ->markAsRequired(false),
                     ]),
 
                 Section::make('Status')

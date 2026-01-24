@@ -20,6 +20,8 @@ class ContactController extends Controller
             'phone' => 'nullable|string|max:20',
             'message' => 'nullable|string|max:1000',
             'product' => 'nullable|string',
+            'color' => 'nullable|string|max:255',
+            'size' => 'nullable|string|max:255',
             'quantity' => 'nullable|integer|min:1',
             'designs' => 'nullable|string',
             'subtotal' => 'nullable|numeric',
@@ -41,6 +43,8 @@ class ContactController extends Controller
             
             $orderDetails = [
                 'product' => $validated['product'],
+                'color' => $validated['color'] ?? 'Not selected',
+                'size' => $validated['size'] ?? 'Not selected',
                 'quantity' => (int)($validated['quantity'] ?? 1),
                 'designs' => $designsArray,
                 'subtotal' => (float)($validated['subtotal'] ?? 0),
@@ -96,11 +100,13 @@ class ContactController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'nullable|email|max:255',
             'phone' => 'required|string|max:20',
             'product' => 'required|string',
+            'color' => 'nullable|string|max:255',
+            'size' => 'nullable|string|max:255',
             'quantity' => 'required|integer|min:1',
-            'designs' => 'required|string',
+            'designs' => 'nullable|string',
             'subtotal' => 'required|numeric',
             'discount' => 'nullable|numeric',
             'total' => 'required|numeric',
@@ -121,22 +127,40 @@ class ContactController extends Controller
             }
         }
 
+        // Parse designs data (format: "small:€5; large:€8")
+        $designsArray = [];
+        if (!empty($validated['designs']) && $validated['designs'] !== 'None') {
+            $designPairs = array_filter(explode(';', $validated['designs']));
+            foreach ($designPairs as $pair) {
+                $pair = trim($pair);
+                if (strpos($pair, ':') !== false) {
+                    list($size, $price) = explode(':', $pair);
+                    $designsArray[] = [
+                        'size' => trim($size),
+                        'price' => trim($price),
+                    ];
+                }
+            }
+        }
+
         // Create order details
         $orderDetails = [
             'product' => $validated['product'],
+            'color' => $validated['color'] ?? 'Not selected',
+            'size' => $validated['size'] ?? 'Not selected',
             'quantity' => $validated['quantity'],
-            'designs' => json_decode($validated['designs'], true),
+            'designs' => $designsArray,
             'subtotal' => $validated['subtotal'],
             'discount' => $validated['discount'] ?? 0,
             'total' => $validated['total'],
         ];
 
-        // Create the  order request
+        // Create the order request
         $clientRequest = ClientRequest::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],
-            'message' => 'Custom Order Request from Pricing Calculator',
+            'message' => 'Custom Order Request from Product Detail Page',
             'request_type' => 'custom-design',
             'status' => 'pending',
             'order_details' => $orderDetails,

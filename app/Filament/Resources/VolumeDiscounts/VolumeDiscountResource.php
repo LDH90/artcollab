@@ -41,8 +41,8 @@ class VolumeDiscountResource extends Resource
     {
         return [
             'index' => ListVolumeDiscounts::route('/'),
-            'create' => CreateVolumeDiscount::route('/create'),
-            'edit' => EditVolumeDiscount::route('/{record}/edit'),
+            // 'create' => CreateVolumeDiscount::route('/create'),
+            // 'edit' => EditVolumeDiscount::route('/{record}/edit'),
         ];
     }
 }

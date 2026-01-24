@@ -41,8 +41,8 @@ class SettingsResource extends Resource
     {
         return [
             'index' => ListSettings::route('/'),
-            'create' => CreateSettings::route('/create'),
-            'edit' => EditSettings::route('/{record}/edit'),
+            // 'create' => CreateSettings::route('/create'),
+            // 'edit' => EditSettings::route('/{record}/edit'),
         ];
     }
 }

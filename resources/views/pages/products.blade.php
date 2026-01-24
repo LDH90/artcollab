@@ -16,7 +16,7 @@
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8">
                 @foreach($products as $product)
                     <a href="{{ route('products.show', $product->slug) }}" class="group cursor-pointer">
-                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300 h-full flex flex-col transform group-hover:scale-105 group-hover:-translate-y-2">
                             <!-- Product Image -->
                             <div class="relative w-full h-80 bg-gray-200 overflow-hidden">
                                 @if($product->image)
@@ -41,7 +41,7 @@
                                 
                                 <!-- Badge -->
                                 @if($product->customizable)
-                                    <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                    <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold group-hover:bg-blue-600 transition-colors duration-300 group-hover:scale-110 transform">
                                         Customizable
                                     </div>
                                 @endif
@@ -50,29 +50,37 @@
                             <!-- Product Info -->
                             <div class="flex-1 p-6 flex flex-col justify-between">
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">{{ $product->name }}</h3>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">{{ $product->name }}</h3>
                                     <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ $product->short_description ?? $product->description }}</p>
                                     
                                     <!-- Customization Info -->
-                                    @if($product->sizes || $product->colors)
+                                    @php
+                                        $sizesArray = is_array($product->sizes) ? $product->sizes : array_filter(array_map('trim', explode(',', $product->sizes ?? '')));
+                                        $colorsArray = is_array($product->colors) ? $product->colors : array_filter(array_map('trim', explode(',', $product->colors ?? '')));
+                                    @endphp
+                                    @if(!empty($sizesArray) || !empty($colorsArray))
                                         <div class="mb-4 space-y-2">
-                                            @if($product->sizes)
+                                            @if(!empty($sizesArray))
                                                 <div class="flex items-center gap-2">
                                                     <span class="text-xs font-semibold text-gray-700">Sizes:</span>
                                                     <div class="flex gap-1 flex-wrap">
-                                                        @foreach($product->sizes as $size)
+                                                        @foreach($sizesArray as $size)
                                                             <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">{{ $size }}</span>
                                                         @endforeach
                                                     </div>
                                                 </div>
                                             @endif
                                             
-                                            @if($product->colors)
+                                            @if(!empty($colorsArray))
                                                 <div class="flex items-center gap-2">
                                                     <span class="text-xs font-semibold text-gray-700">Colors:</span>
-                                                    <div class="flex gap-1 flex-wrap">
-                                                        @foreach($product->colors as $color)
-                                                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">{{ $color }}</span>
+                                                    <div class="flex gap-2 flex-wrap">
+                                                        @foreach($colorsArray as $color)
+                                                            <button class="w-5 h-5 rounded-full border-2 border-gray-300 hover:border-gray-600 transition-all" 
+                                                                    style="background-color: {{ $color }};"
+                                                                    title="{{ $color }}"
+                                                                    type="button">
+                                                            </button>
                                                         @endforeach
                                                     </div>
                                                 </div>
@@ -81,11 +89,11 @@
                                     @endif
                                 </div>
 
-                                <!-- Price and CTA -->
+                                    <!-- Price and CTA -->
                                 <div class="border-t pt-6 mt-4">
                                     <div class="flex justify-between items-center">
-                                        <span class="text-2xl font-bold text-gray-900">${{ number_format($product->price, 2) }}</span>
-                                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-300 font-semibold text-sm">
+                                        <span class="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">${{ number_format($product->price, 2) }}</span>
+                                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all duration-300 font-semibold text-sm transform group-hover:scale-110 group-hover:shadow-lg">
                                             View Details
                                         </button>
                                     </div>

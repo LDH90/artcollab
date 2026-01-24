@@ -70,12 +70,20 @@ class ProductInfolist
 
                         TextEntry::make('sizes')
                             ->label('Available Sizes')
-                            ->formatStateUsing(fn ($state) => $state ? implode(', ', $state) : 'None')
+                            ->formatStateUsing(function ($state) {
+                                if (!$state) return 'None';
+                                $array = is_array($state) ? $state : array_filter(array_map('trim', explode(',', $state)));
+                                return implode(', ', $array);
+                            })
                             ->columnSpanFull(),
 
                         TextEntry::make('colors')
                             ->label('Available Colors')
-                            ->formatStateUsing(fn ($state) => $state ? implode(', ', $state) : 'None')
+                            ->formatStateUsing(function ($state) {
+                                if (!$state) return 'None';
+                                $array = is_array($state) ? $state : array_filter(array_map('trim', explode(',', $state)));
+                                return implode(', ', $array);
+                            })
                             ->columnSpanFull(),
                     ]),
             ]);
