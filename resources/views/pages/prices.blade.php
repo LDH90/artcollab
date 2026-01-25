@@ -171,6 +171,10 @@
                             <span>Design Costs:</span>
                             <span id="designPrice">€0</span>
                         </div>
+                        
+                        <!-- Designs Summary -->
+                        <div id="summaryDesignsList" class="mt-3 pt-3 border-t border-blue-300"></div>
+                        
                         <div class="flex justify-between text-sm font-semibold text-blue-200">
                             <span>Subtotal:</span>
                             <span id="subtotal">€0</span>
@@ -324,6 +328,9 @@
 
     function renderDesigns() {
         designsList.innerHTML = '';
+        const summaryList = document.getElementById('summaryDesignsList');
+        summaryList.innerHTML = '';
+        
         designs.forEach((design, index) => {
             const div = document.createElement('div');
             div.className = 'flex justify-between items-center bg-gray-100 p-3 rounded-lg';
@@ -334,7 +341,17 @@
                 <button onclick="removeDesign(${index})" class="text-red-600 hover:text-red-800 font-bold">×</button>
             `;
             designsList.appendChild(div);
+            
+            // Add to summary
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'text-xs text-blue-100 flex justify-between';
+            summaryDiv.innerHTML = `
+                <span>Design ${index + 1}: ${design.size === 'small' ? '≤ 10 cm' : '> 10 cm'}</span>
+                <span>€${design.price}</span>
+            `;
+            summaryList.appendChild(summaryDiv);
         });
+        
         // Update counter
         const counter = designs.length;
         document.getElementById('designCounter').textContent = counter > 0 ? `(${counter} added)` : '(0 added)';

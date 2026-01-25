@@ -12,15 +12,17 @@
         
         <!-- Additional Dark Overlay for Shirts Image -->
         <div id="shirts-overlay" class="absolute inset-0 bg-black/30 z-10 opacity-0 transition-opacity duration-1000"></div>
-        
-        <!-- Image 1 -->
-        <img id="carousel-img-0" src="/images/herobannerseawear.jpeg" alt="Hero Banner 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
-        
+
         <!-- Image 2 -->
         <img id="carousel-img-1" src="/images/herobannerseawear2.jpeg" alt="Hero Banner 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
         
+                
+        <!-- Image 1 -->
+        <img id="carousel-img-0" src="/images/herobannerseawear.jpeg.png" alt="Hero Banner 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+        
+        
         <!-- Image 3 -->
-        <img id="carousel-img-2" src="/images/combined-shirts.png" alt="Hero Banner 3" class="absolute inset-0 w-full h-full object-scale-down transition-opacity duration-1000 opacity-0 bg-gray-900" style="max-height: 70%; margin: auto;">
+        <img id="carousel-img-2" src="/images/combined-shirts.png" alt="Hero Banner 3" class="absolute inset-0 transition-opacity duration-1000 opacity-0" style="width: 100%; height: 100%; object-fit: contain; object-position: center; background-color: rgb(17, 24, 39);">
     </div>
     
     <!-- Content -->

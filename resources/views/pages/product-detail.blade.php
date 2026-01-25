@@ -173,7 +173,7 @@
 
                         <div class="flex gap-2 mb-3">
                             <select id="designSize" class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
-                                <option value="">Select one or multiple sizes...</option>
+                                <option value="">Select one or multiple designs...</option>
                                 <option value="small">≤ 10 cm (€5)</option>
                                 <option value="large">> 10 cm (€8)</option>
                             </select>
@@ -283,6 +283,10 @@
                             <span>Quantity:</span>
                             <span id="summaryQuantity">1 ×</span>
                         </div>
+                        
+                        <!-- Designs List in Summary -->
+                        <div id="summaryDesignsList" class="mt-2 pt-2 border-t border-blue-300 space-y-1"></div>
+                        
                         <div class="flex justify-between font-semibold text-blue-100 text-base">
                             <span>Subtotal:</span>
                             <span id="summarySubtotal">${{ number_format($product->price, 2) }}</span>
@@ -552,6 +556,7 @@ function removeDesign(index) {
 
 function renderDesigns() {
     const designsList = document.getElementById('designsList');
+    const summaryList = document.getElementById('summaryDesignsList');
     const counter = document.getElementById('designCounter');
     
     counter.textContent = `(${designs.length} added)`;
@@ -563,6 +568,14 @@ function renderDesigns() {
                 <span class="text-blue-600 font-bold">€${design.price}</span>
                 <button onclick="removeDesign(${index})" class="text-red-600 hover:text-red-800 font-bold text-xs">✕</button>
             </div>
+        </div>
+    `).join('');
+    
+    // Update summary designs list
+    summaryList.innerHTML = designs.map((design, index) => `
+        <div class="flex justify-between text-xs text-blue-100">
+            <span>Design ${index + 1}: ${design.size === 'small' ? '≤ 10 cm' : '> 10 cm'}</span>
+            <span>€${design.price}</span>
         </div>
     `).join('');
 }

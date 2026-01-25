@@ -13,7 +13,7 @@
 
         <!-- Products Grid -->
         @if($products->count() > 0)
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8">
                 @foreach($products as $product)
                     <a href="{{ route('products.show', $product->slug) }}" class="group cursor-pointer">
                         <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300 h-full flex flex-col transform group-hover:scale-105 group-hover:-translate-y-2">
