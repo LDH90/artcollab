@@ -22,8 +22,8 @@
         </div>
 
         <!-- Main Heading -->
-        <h1 class="text-6xl md:text-7xl font-bold mb-4 font-playfair text-green drop-shadow-lg">
-            Thank You!
+        <h1 class="text-6xl md:text-7xl font-bold mb-4 font-playfair text-white drop-shadow-lg">
+            Thank You !
         </h1>
         
         <!-- Subheading -->
@@ -81,7 +81,7 @@
         <div class="mb-10 p-4 bg-blue-500 bg-opacity-20 rounded-xl border border-blue-400 border-opacity-30 backdrop-blur inline-block">
             <p class="text-sm text-blue-50">
                 <span class="font-semibold"> Need immediate help? </span> Contact us at 
-                <a href="mailto:hello@seawearstudio.com" class="text-cyan-300 hover:text-white font-bold transition">hello@seawearstudio.com</a>
+                <a href="mailto:{{ $contactEmail }}" class="text-cyan-300 hover:text-white font-bold transition">{{ $contactEmail }}</a>
             </p>
         </div>
 
@@ -182,7 +182,7 @@
                     <div>
                         <h3 class="text-lg font-bold text-slate-900 mb-2">What if I have questions?</h3>
                         <p class="text-slate-600">
-                            Feel free to reach out anytime at <a href="mailto:hello@seawearstudio.com" class="text-blue-600 hover:text-blue-700 font-semibold">hello@seawearstudio.com</a> or call us for immediate assistance.
+                            Feel free to reach out anytime at <a href="mailto:{{ $contactEmail }}" class="text-blue-600 hover:text-blue-700 font-semibold">{{ $contactEmail }}</a> or call us for immediate assistance.
                         </p>
                     </div>
                 </div>

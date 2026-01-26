@@ -86,7 +86,9 @@ Route::get('/contact', function () {
 })->name('contact');
 
 Route::get('/thank-you', function () {
-    return view('pages.thank-you');
+    return view('pages.thank-you', [
+        'contactEmail' => \App\Models\Settings::getData('email') ?? 'hello@seawearstudio.com'
+    ]);
 })->name('thank-you');
 
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
