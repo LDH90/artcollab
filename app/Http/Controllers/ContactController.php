@@ -75,7 +75,7 @@ class ContactController extends Controller
             // Verify reCAPTCHA (only in production)
             if (!app()->isLocal()) {
                 $recaptchaResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                    'secret' => config('services.recaptcha.secret'),
+                    'secret' => config('services.recaptcha.secret_key'),
                     'response' => $request->input('g-recaptcha-response'),
                 ]);
 
@@ -116,7 +116,7 @@ class ContactController extends Controller
         // Verify reCAPTCHA (only in production)
         if (!app()->isLocal()) {
             $recaptchaResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                'secret' => config('services.recaptcha.secret'),
+                'secret' => config('services.recaptcha.secret_key'),
                 'response' => $request->input('g-recaptcha-response'),
             ]);
 
