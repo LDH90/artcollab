@@ -47,7 +47,6 @@
             font-size: 26px;
             margin: 20px 0 15px 0;
             padding-bottom: 10px;
-            border-bottom: 3px solid #06b6d4;
         }
         h2 {
             color: #0284c7;
@@ -109,11 +108,9 @@
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 15px;">
-                <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 60px; width: 60px; margin-bottom: 10px;" />
-                <h1 style="display: inline; margin: 0; font-size: 28px; color: white;">Seawear Studio</h1>
-            </div>
+        <div class="header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px;">
+            <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 60px; width: 60px; margin-bottom: 15px;" />
+            <h1 style="margin: 0; font-size: 28px; color: white; border: none; padding: 0;">Seawear Studio</h1>
         </div>
         <div class="content">
             {!! $slot !!}
