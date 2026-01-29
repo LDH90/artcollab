@@ -27,7 +27,6 @@
         .header {
             background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
             padding: 40px 20px;
-            text-align: center;
             color: white;
         }
         .header h1 {
@@ -108,9 +107,9 @@
 </head>
 <body>
     <div class="container">
-        <div class="header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center;">
-            <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 80px; width: 80px; margin-bottom: 20px; display: block;" />
-            <h1 style="margin: 0; font-size: 28px; color: white; border: none; padding: 0;">Seawear Studio</h1>
+        <div style="background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%); padding: 40px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 80px; width: 80px; margin-bottom: 20px;" />
+            <h1 style="margin: 0; font-size: 28px; color: white; border: none; padding: 0; text-align: center;">Seawear Studio</h1>
         </div>
         <div class="content">
             {!! $slot !!}
