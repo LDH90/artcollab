@@ -109,8 +109,8 @@
     <div class="container">
         <div style="background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%); padding: 40px 20px; width: 100%; box-sizing: border-box;">
             <div style="text-align: center;">
-                <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 80px; width: 80px; display: block; margin: 0 auto 20px auto;" />
-                <h1 style="margin: 0; font-size: 28px; color: white; border: none; padding: 0;">Seawear Studio</h1>
+                <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 120px; width: 120px; display: block; margin: 0 auto 20px auto;" />
+                <h1 style="margin: 0; font-size: 0px; color: white; border: none; padding: 0;">Seawear Studio</h1>
             </div>
         </div>
         <div class="content">
@@ -118,7 +118,7 @@
         </div>
         <div class="footer">
             <p><strong>{{ \App\Models\Settings::getData('company_name') ?? 'Seawear Studio' }}</strong></p>
-            <p>📧 {{ \App\Models\Settings::getData('email') ?? 'hello@seawear.studio' }} | 📞 {{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }}</p>
+            <p>📧 {{ \App\Models\Settings::getData('email') ?? 'team@seawearstudio.com' }} | 📞 {{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }}</p>
             <p>Custom Marine Wear | Function Meets Style</p>
         </div>
     </div>
