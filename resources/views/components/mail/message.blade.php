@@ -108,8 +108,8 @@
 </head>
 <body>
     <div class="container">
-        <div class="header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px;">
-            <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 60px; width: 60px; margin-bottom: 15px;" />
+        <div class="header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center;">
+            <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 80px; width: 80px; margin-bottom: 20px; display: block;" />
             <h1 style="margin: 0; font-size: 28px; color: white; border: none; padding: 0;">Seawear Studio</h1>
         </div>
         <div class="content">
