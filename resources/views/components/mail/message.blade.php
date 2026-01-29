@@ -120,8 +120,8 @@
             {!! $slot !!}
         </div>
         <div class="footer">
-            <p><strong>Seawear Studio</strong></p>
-            <p>📧 hello@seawear.studio | 📞 +1 (555) 123-4567</p>
+            <p><strong>{{ \App\Models\Settings::getData('company_name') ?? 'Seawear Studio' }}</strong></p>
+            <p>📧 {{ \App\Models\Settings::getData('email') ?? 'hello@seawear.studio' }} | 📞 {{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }}</p>
             <p>Custom Marine Wear | Function Meets Style</p>
         </div>
     </div>
