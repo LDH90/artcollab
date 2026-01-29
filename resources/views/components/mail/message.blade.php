@@ -111,7 +111,7 @@
     <div class="container">
         <div class="header">
             <div style="text-align: center; margin-bottom: 15px;">
-                <img src="https://seawearstudio.com/seawear_logo_white.svg" alt="Seawear Studio Logo" style="height: 40px; width: 40px; display: inline-block; margin-right: 10px;" />
+                <img src="https://seawearstudio.com/seawear_logo_blue.jpeg" alt="Seawear Studio Logo" style="height: 40px; width: 40px; display: inline-block; margin-right: 10px;" />
                 <h1 style="display: inline-block; margin: 0;">Seawear Studio</h1>
             </div>
             <p>Custom Marine Wear</p>
