@@ -110,11 +110,10 @@
 <body>
     <div class="container">
         <div class="header">
-            <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
-                <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 40px; width: 40px; margin-right: 10px;" />
-                <h1 style="display: inline; margin: 0; font-size: 28px;">Seawear Studio</h1>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 15px;">
+                <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 40px; width: 40px; margin-bottom: 10px;" />
+                <h1 style="display: inline; margin: 0; font-size: 28px; color: white;">Seawear Studio</h1>
             </div>
-            <p>Custom Marine Wear</p>
         </div>
         <div class="content">
             {!! $slot !!}
