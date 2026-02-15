@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use App\Models\ChatMessage;
 use App\Models\Product;
-use App\Models\Settings;
 
 class ChatbotService
 {
@@ -387,9 +386,9 @@ class ChatbotService
     private function getContactResponse(string $language): string
     {
         try {
-            // Get contact info from Settings database
-            $email = Settings::getData('email') ?? 'hello@seawearstudio.com';
-            $phone = Settings::getData('phone') ?? '+1 (555) 123-4567';
+            // Get contact info
+            $email = 'hello@seawearstudio.com';
+            $phone = '+1 (555) 123-4567';
             
             if ($language === 'fr') {
                 return "📧 Vous pouvez nous contacter:\n• Email: {$email}\n• Téléphone: {$phone}\n• Formulaire: /contact\n• Nous vous répondrons rapidement! 😊";

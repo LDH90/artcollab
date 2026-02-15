@@ -1,7 +1,0 @@
-# Add this to your .env file:
-
-# OpenAI Configuration
-OPENAI_API_KEY=sk-your-api-key-here
-
-# Get your API key from: https://platform.openai.com/account/api-keys
-# Make sure your account has credits and the API is enabled

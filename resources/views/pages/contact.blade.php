@@ -22,7 +22,7 @@
             <div class="bg-gray-100 p-8 rounded-lg text-center">
                 <div class="text-4xl mb-4">📧</div>
                 <h3 class="text-xl font-bold mb-2">Email</h3>
-                <p class="text-gray-600">{{ \App\Models\Settings::getData('email') ?? 'hello@seawear.studio' }}</p>
+                <p class="text-gray-600">hello@seawear.studio</p>
                 <p class="text-sm text-gray-500 mt-2">We typically respond within 24 hours</p>
             </div>
 
@@ -30,7 +30,7 @@
             <div class="bg-gray-100 p-8 rounded-lg text-center">
                 <div class="text-4xl mb-4">📞</div>
                 <h3 class="text-xl font-bold mb-2">Phone</h3>
-                <p class="text-gray-600">{{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }}</p>
+                <p class="text-gray-600">+1 (555) 123-4567</p>
                 <p class="text-sm text-gray-500 mt-2">Mon-Fri, 9 AM - 6 PM EST</p>
             </div>
 
@@ -38,7 +38,7 @@
             <div class="bg-gray-100 p-8 rounded-lg text-center">
                 <div class="text-4xl mb-4">📍</div>
                 <h3 class="text-xl font-bold mb-2">Location</h3>
-                <p class="text-gray-600">{{ \App\Models\Settings::getData('company_name') ?? 'Seawear Studio' }}<br>{{ \App\Models\Settings::getData('address') ?? '123 Nautical Lane, Marina Bay, CA 90000' }}</p>
+                <p class="text-gray-600">Seawear Studio<br>123 Nautical Lane, Marina Bay, CA 90000</p>
             </div>
         </div>
 
@@ -324,7 +324,7 @@ For elaborate processes such as embroidery there are one-time additional costs f
 <section class="bg-gray-900 text-white py-16 px-6">
     <div class="max-w-4xl mx-auto text-center">
         <h2 class="text-3xl font-bold mb-6">Have More Questions?</h2>
-        <p class="text-lg mb-8">Call us at {{ \App\Models\Settings::getData('phone') ?? '+1 (555) 123-4567' }} or email {{ \App\Models\Settings::getData('email') ?? 'hello@seawear.studio' }}</p>
+        <p class="text-lg mb-8">Call us at +1 (555) 123-4567 or email hello@seawear.studio</p>
     </div>
 </section>
 @endsection

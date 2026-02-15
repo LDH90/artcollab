@@ -50,12 +50,9 @@
                 <div>
                     <div class="flex items-center gap-2 mb-4">
                         <img src="{{ asset('seawear_logo_white.svg') }}" alt="Seawear Studio Logo" class="h-8 w-8" />
-                        <h3 class="text-xl font-bold">{{ \App\Models\Settings::getData('company_name') ?? 'Seawear Studio' }}</h3>
+                        <h3 class="text-xl font-bold">Seawear Studio</h3>
                     </div>
                     <p class="text-gray-400">Crafting custom marine wear inspired by the sun, salt, and sea.</p>
-                    @if(\App\Models\Settings::getData('address'))
-                        <p class="text-gray-400 mt-3">📍 {{ \App\Models\Settings::getData('address') }}</p>
-                    @endif
                 </div>
                 <div>
                     <h4 class="font-semibold mb-4">Quick Links</h4>
@@ -67,32 +64,12 @@
                 </div>
                 <div>
                     <h4 class="font-semibold mb-4">Contact & Social</h4>
-                    @if(\App\Models\Settings::getData('email'))
-                        <p class="text-gray-400">📧 <a href="mailto:{{ \App\Models\Settings::getData('email') }}" class="text-blue-400 hover:underline">{{ \App\Models\Settings::getData('email') }}</a></p>
-                    @endif
-                    @if(\App\Models\Settings::getData('phone'))
-                        <p class="text-gray-400">📞 <a href="tel:{{ \App\Models\Settings::getData('phone') }}" class="text-blue-400 hover:underline">{{ \App\Models\Settings::getData('phone') }}</a></p>
-                    @endif
-                    
-                    <!-- Social Media Links -->
-                    <div class="flex gap-4 mt-4">
-                        @if(\App\Models\Settings::getData('instagram'))
-                            <a href="{{ \App\Models\Settings::getData('instagram') }}" target="_blank" class="text-blue-400 hover:text-blue-300 transition text-2xl">📸</a>
-                        @endif
-                        @if(\App\Models\Settings::getData('facebook'))
-                            <a href="{{ \App\Models\Settings::getData('facebook') }}" target="_blank" class="text-blue-400 hover:text-blue-300 transition text-2xl">f</a>
-                        @endif
-                        @if(\App\Models\Settings::getData('twitter'))
-                            <a href="{{ \App\Models\Settings::getData('twitter') }}" target="_blank" class="text-blue-400 hover:text-blue-300 transition text-2xl">𝕏</a>
-                        @endif
-                        @if(\App\Models\Settings::getData('linkedin'))
-                            <a href="{{ \App\Models\Settings::getData('linkedin') }}" target="_blank" class="text-blue-400 hover:text-blue-300 transition text-2xl">in</a>
-                        @endif
-                    </div>
+                    <p class="text-gray-400">📧 <a href="mailto:hello@seawear.studio" class="text-blue-400 hover:underline">hello@seawear.studio</a></p>
+                    <p class="text-gray-400">📞 <a href="tel:+1-555-123-4567" class="text-blue-400 hover:underline">+1 (555) 123-4567</a></p>
                 </div>
             </div>
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-                <p>&copy; {{ now()->year }} {{ \App\Models\Settings::getData('company_name') ?? 'Seawear Studio' }}. All rights reserved.</p>
+                <p>&copy; {{ now()->year }} Seawear Studio. All rights reserved.</p>
             </div>
         </div>
     </footer>

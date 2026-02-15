@@ -5,14 +5,14 @@
 
 /* Sidebar styling */
 .fi-sidebar {
-    @apply dark:bg-[#101828];
-    background-color: #101828;
+    @apply dark:bg-[#000000];
+    background: linear-gradient(133deg, #110000 35%, #4d0909 80% ,#360404 0%);
 }
 
 /* Navbar/Header styling to match sidebar */
 .fi-topbar {
-    @apply bg-[#101828] dark:bg-[#101828];
-    background-color: #101828 !important;
+    @apply bg-[#000000] dark:bg-[#000000];
+    background-color: #000000 !important;
 }
 
 /* Sidebar text color - white */
