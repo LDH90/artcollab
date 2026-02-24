@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,14 +17,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user for Filament dashboard
-        User::firstOrCreate(
+        // create basic permission and role for accessing filament
+        $permission = Permission::firstOrCreate(['name' => 'access filament']);
+        $role = Role::firstOrCreate(['name' => 'admin'])
+                    ->givePermissionTo($permission);
+
+        // Create admin user for Filament dashboard and assign role
+        $admin = User::firstOrCreate(
             ['email' => 'admin@art.collab'],
             [
                 'name' => 'Admin User',
                 'password' => bcrypt('password123'),
             ]
         );
+        $admin->assignRole($role);
     }
 }
 

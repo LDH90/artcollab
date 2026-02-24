@@ -18,7 +18,13 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::User; // nicer icon
+    /**
+     * Filament 3 now types navigationGroup as UnitEnum|string|null so we must
+     * match the union exactly to prevent PHP errors when the value is inherited.
+     */
+    protected static string|\UnitEnum|null $navigationGroup = 'Parametre';
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
 
@@ -43,8 +49,8 @@ class UserResource extends Resource
     {
         return [
             'index' => ListUsers::route('/'),
-            'create' => CreateUser::route('/create'),
-            'edit' => EditUser::route('/{record}/edit'),
+            //'create' => CreateUser::route('/create'),
+            //'edit' => EditUser::route('/{record}/edit'),
         ];
     }
 }

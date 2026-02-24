@@ -8,12 +8,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Filament\Panel; // ✅ IMPORTANT
+use Spatie\Permission\Traits\HasRoles; // roles & permissions support
 
 class User extends Authenticatable implements FilamentUser
 
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasRoles;
 
     /**
      * The attributes that are mass assignable.
@@ -24,6 +25,8 @@ class User extends Authenticatable implements FilamentUser
         'name',
         'email',
         'password',
+        'phone',
+        'address',
     ];
 
     /**
@@ -49,8 +52,14 @@ class User extends Authenticatable implements FilamentUser
         ];
     }
 
+    // add HasRoles trait implementation
     public function canAccessPanel(Panel $panel): bool
     {
         return true;
+        
+        // Only allow users with a specific role or permission to access Filament.
+        // Adjust as needed (e.g. 'admin', 'filament', etc.).
+        return $this->hasRole('admin') || $this->hasPermissionTo('access filament');
     }
+
 }

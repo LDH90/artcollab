@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Filament\Resources\Blogs;
+
+use App\Models\Article;
+use BackedEnum;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\FileUpload;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Support\Icons\Heroicon;
+
+class ArticleResource extends Resource
+{
+    protected static ?string $model = Article::class;
+
+    // Filament\Resources\Resource defines this as
+    // BackedEnum|string|null, so include BackedEnum in the union
+    protected static BackedEnum|string|null $navigationIcon = Heroicon::DocumentText;
+    protected static string|\UnitEnum|null $navigationGroup = 'Blogs';
+    protected static ?int $navigationSort = 1;
+    protected static ?string $recordTitleAttribute = 'title';
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->schema([
+            TextInput::make('title')
+                ->required()
+                ->reactive()
+                ->afterStateUpdated(fn ($state, $get, $set) => $set('slug', \Illuminate\Support\Str::slug($state)))
+                ->unique(ignoreRecord: true),
+            TextInput::make('slug')
+                ->required()
+                ->unique(ignoreRecord: true),
+            FileUpload::make('image_path')
+                ->image()
+                ->directory('articles')
+                ->columnSpan('full'),
+            RichEditor::make('content')
+                ->required()
+                ->columnSpan('full'),
+            Toggle::make('is_published')->label('Published'),
+            DateTimePicker::make('published_at'),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('title')->searchable()->sortable(),
+                TextColumn::make('slug')->toggleable(isToggledHiddenByDefault: true),
+                ImageColumn::make('image_path')
+                    ->label('Image')
+                    ->rounded()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('is_published')->label('Published')->sortable(),
+                TextColumn::make('published_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->dateTime()->sortable(),
+                TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                // add filters as needed
+            ])
+            ->actions([
+                EditAction::make(),
+            ])
+            ->bulkActions([
+                DeleteBulkAction::make(),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListArticles::route('/'),
+            'create' => Pages\CreateArticle::route('/create'),
+            'edit' => Pages\EditArticle::route('/{record}/edit'),
+        ];
+    }
+}
