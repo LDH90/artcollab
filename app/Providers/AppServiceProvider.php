@@ -22,5 +22,11 @@ class AppServiceProvider extends ServiceProvider
     {
         // Register the mail namespace for email templates
         View::addNamespace('mail', resource_path('views/emails'));
+
+        // load API routes since there is no RouteServiceProvider
+        // mimic the default behaviour of Laravel's api routing
+        \Illuminate\Support\Facades\Route::prefix('api')
+            ->middleware('api')
+            ->group(base_path('routes/api.php'));
     }
 }

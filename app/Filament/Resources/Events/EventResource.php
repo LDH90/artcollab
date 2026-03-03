@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Events;
 
 use App\Models\Event;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Resource;
@@ -17,6 +18,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\ToggleColumn;
 
 class EventResource extends Resource
 {
@@ -63,11 +65,11 @@ class EventResource extends Resource
                 ImageColumn::make('image_path')
                     ->label('Image')
                     ->rounded()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('location')->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: false),
+                TextColumn::make('location')->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('start_date')->dateTime()->sortable(),
                 TextColumn::make('end_date')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('is_published')->label('Published')->sortable(),
+                ToggleColumn::make('is_published')->label('Published')->sortable(),
                 TextColumn::make('created_at')->dateTime()->sortable(),
                 TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -76,6 +78,7 @@ class EventResource extends Resource
             ])
             ->actions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->bulkActions([
                 DeleteBulkAction::make(),
@@ -91,7 +94,7 @@ class EventResource extends Resource
     {
         return [
             'index' => Pages\ListEvents::route('/'),
-            'create' => Pages\CreateEvent::route('/create'),
+            //'create' => Pages\CreateEvent::route('/create'),
             'edit' => Pages\EditEvent::route('/{record}/edit'),
         ];
     }

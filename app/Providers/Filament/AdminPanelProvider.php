@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
-            ->brandName('Seawear Studio')
+            ->brandName('Art Collab')
             ->colors([
 
                 'primary' => Color::Rose,
@@ -38,7 +38,7 @@ class AdminPanelProvider extends PanelProvider
                 'warning' => Color::Amber,
                 'danger' => Color::Rose,
             ])
-           ->brandLogo(asset('seawear_logo_white.svg'))
+           ->brandLogo(asset('artcollab_logo_white.svg'))
 
             ->font('Poppins')
             ->topbar(false)
@@ -51,8 +51,10 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                // AccountWidget::class,
-                // FilamentInfoWidget::class,
+                AccountWidget::class,
+                FilamentInfoWidget::class,
+                // our custom stats overview widget shows article/user counts
+                \App\Filament\Widgets\StatsOverview::class,
             ])
             ->middleware([
                 EncryptCookies::class,

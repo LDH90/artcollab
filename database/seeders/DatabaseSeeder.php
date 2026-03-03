@@ -31,6 +31,9 @@ class DatabaseSeeder extends Seeder
             ]
         );
         $admin->assignRole($role);
+
+        // additional demo data
+        $this->call(\Database\Seeders\ProfileValidationSeeder::class);
     }
 }
 

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Blogs;
 
 use App\Models\Article;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Resource;
@@ -17,6 +18,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\ToggleColumn;
 
 class ArticleResource extends Resource
 {
@@ -47,8 +49,8 @@ class ArticleResource extends Resource
             RichEditor::make('content')
                 ->required()
                 ->columnSpan('full'),
-            Toggle::make('is_published')->label('Published'),
             DateTimePicker::make('published_at'),
+            Toggle::make('is_published')->afterLabel(true)->label('Published'),
         ]);
     }
 
@@ -57,13 +59,12 @@ class ArticleResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title')->searchable()->sortable(),
-                TextColumn::make('slug')->toggleable(isToggledHiddenByDefault: true),
                 ImageColumn::make('image_path')
                     ->label('Image')
                     ->rounded()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('is_published')->label('Published')->sortable(),
-                TextColumn::make('published_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: false),
+                ToggleColumn::make('is_published')->label('Published')->sortable(),
+                TextColumn::make('published_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('created_at')->dateTime()->sortable(),
                 TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -72,6 +73,7 @@ class ArticleResource extends Resource
             ])
             ->actions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->bulkActions([
                 DeleteBulkAction::make(),
@@ -87,7 +89,7 @@ class ArticleResource extends Resource
     {
         return [
             'index' => Pages\ListArticles::route('/'),
-            'create' => Pages\CreateArticle::route('/create'),
+            //'create' => Pages\CreateArticle::route('/create'),
             'edit' => Pages\EditArticle::route('/{record}/edit'),
         ];
     }
