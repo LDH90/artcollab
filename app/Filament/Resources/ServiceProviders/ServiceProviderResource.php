@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ServiceProviders;
 
 use App\Models\ServiceProvider;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -20,8 +21,12 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Columns\BadgeColumn;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Forms\Components\DatePicker;
 
-class ServiceProviderResource extends Resource
+class ServiceProviderResource extends Resource implements HasShieldPermissions
 {
     protected static ?string $model = ServiceProvider::class;
 
@@ -30,6 +35,18 @@ class ServiceProviderResource extends Resource
     protected static ?int $navigationSort = 6;
     protected static ?string $recordTitleAttribute = 'name';
 
+    public static function getPermissionPrefixes(): array
+    {
+        return [
+            'view',
+            'view_any',
+            'create',
+            'update',
+            'delete',
+            'delete_any',
+        ];
+    }
+    
     public static function form(Schema $schema): Schema
     {
         return $schema->schema([
@@ -74,7 +91,34 @@ class ServiceProviderResource extends Resource
                 TextColumn::make('created_at')->dateTime()->sortable(),
                 TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([])
+            ->filters([
+                TernaryFilter::make('is_verified')
+                    ->label('Verification Status')
+                    ->placeholder('All')
+                    ->trueLabel('Verified')
+                    ->falseLabel('Not Verified'),
+                TernaryFilter::make('is_active')
+                    ->label('Active Status')
+                    ->placeholder('All')
+                    ->trueLabel('Active')
+                    ->falseLabel('Inactive'),
+                SelectFilter::make('categories')
+                    ->label('Categories')
+                    ->multiple(),
+                SelectFilter::make('price_range')
+                    ->label('Price Range')
+                    ->multiple(),
+                Filter::make('created_at')
+                    ->form([
+                        DatePicker::make('created_from')->label('Registered From'),
+                        DatePicker::make('created_until')->label('Registered Until'),
+                    ])
+                    ->query(function ($query, array $data) {
+                        return $query
+                            ->when($data['created_from'] ?? null, fn ($q, $date) => $q->whereDate('created_at', '>=', $date))
+                            ->when($data['created_until'] ?? null, fn ($q, $date) => $q->whereDate('created_at', '<=', $date));
+                    }),
+            ])
             ->actions([
                 EditAction::make(),
                 DeleteAction::make(),

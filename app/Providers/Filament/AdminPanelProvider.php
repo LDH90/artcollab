@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use Filament\Http\Middleware\Authenticate;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -49,11 +50,10 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-                // our custom stats overview widget shows article/user counts
+                \App\Filament\Widgets\CommunityMetricsStats::class,
+                \App\Filament\Widgets\CommunityMonthlyGrowthChart::class,
+                \App\Filament\Widgets\CommunityVerificationChart::class,
                 \App\Filament\Widgets\StatsOverview::class,
             ])
             ->middleware([
@@ -67,8 +67,15 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->plugins([
+                FilamentShieldPlugin::make(),
+            ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->renderHook(
+                'panels::layout.start',
+                fn () => view('components.live-badge-updater'),
+            );
     }
 }

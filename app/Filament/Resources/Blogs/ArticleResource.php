@@ -4,9 +4,11 @@ namespace App\Filament\Resources\Blogs;
 
 use App\Models\Article;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
@@ -19,8 +21,10 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\Filter;
 
-class ArticleResource extends Resource
+class ArticleResource extends Resource implements HasShieldPermissions
 {
     protected static ?string $model = Article::class;
 
@@ -30,6 +34,18 @@ class ArticleResource extends Resource
     protected static string|\UnitEnum|null $navigationGroup = 'Blogs';
     protected static ?int $navigationSort = 1;
     protected static ?string $recordTitleAttribute = 'title';
+
+    public static function getPermissionPrefixes(): array
+    {
+        return [
+            'view',
+            'view_any',
+            'create',
+            'update',
+            'delete',
+            'delete_any',
+        ];
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -69,7 +85,21 @@ class ArticleResource extends Resource
                 TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                // add filters as needed
+                TernaryFilter::make('is_published')
+                    ->label('Publication Status')
+                    ->placeholder('All')
+                    ->trueLabel('Published')
+                    ->falseLabel('Draft'),
+                Filter::make('created_at')
+                    ->form([
+                        DatePicker::make('created_from')->label('Created From'),
+                        DatePicker::make('created_until')->label('Created Until'),
+                    ])
+                    ->query(function ($query, array $data) {
+                        return $query
+                            ->when($data['created_from'] ?? null, fn ($q, $date) => $q->whereDate('created_at', '>=', $date))
+                            ->when($data['created_until'] ?? null, fn ($q, $date) => $q->whereDate('created_at', '<=', $date));
+                    }),
             ])
             ->actions([
                 EditAction::make(),

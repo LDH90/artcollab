@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\CulturalInstitutions\Pages;
 
 use App\Filament\Resources\CulturalInstitutions\CulturalInstitutionResource;
+use App\Filament\Widgets\CulturalInstitutionsStatsWidget;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
@@ -14,6 +15,13 @@ class ListCulturalInstitutions extends ListRecords
     {
         return [
             CreateAction::make(),
+        ];
+    }
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            CulturalInstitutionsStatsWidget::class,
         ];
     }
 }

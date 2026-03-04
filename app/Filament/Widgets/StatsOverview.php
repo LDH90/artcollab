@@ -22,73 +22,52 @@ class StatsOverview extends BaseWidget
     {
         return [
             // user verification KPIs
-            Stat::make('Total Users', User::count())
+            Stat::make('Admin panel users', User::count())
                 ->description('All registered users')
+                ->descriptionIcon('heroicon-m-users')
                 ->color('primary'),
-
-            Stat::make('Verified Users', User::whereNotNull('email_verified_at')->count())
-                ->description('Email verified')
-                ->color('success'),
-
-            Stat::make('Non‑Verified Users', User::whereNull('email_verified_at')->count())
-                ->description('Awaiting verification')
-                ->color('danger'),
-
-            Stat::make('Verification Rate', function () {
-                $total = User::count();
-                if ($total === 0) {
-                    return '0%';
-                }
-                $verified = User::whereNotNull('email_verified_at')->count();
-                return round(($verified / $total) * 100, 1).'%';
-            })
-                ->description('Percentage verified')
-                ->color('warning'),
-
-            Stat::make('Rejected Users', function () {
-                // some installations may not have this column on users table
-                if (!\Illuminate\Support\Facades\Schema::hasColumn('users', 'rejection_reason')) {
-                    return 0;
-                }
-
-                return User::whereNotNull('rejection_reason')->count();
-            })
-                ->description('Manually rejected')
-                ->color('secondary'),
 
             // existing stats
             Stat::make('Articles', Article::count())
                 ->description('Total published articles')
-                ->color('primary'),
+                ->descriptionIcon('heroicon-m-document-text')
+                ->color('info'),
 
             Stat::make('Events', \App\Models\Event::count())
                 ->description('Scheduled events')
-                ->color('info'),
+                ->descriptionIcon('heroicon-m-calendar')
+                ->color('warning'),
 
             // newly added entity counts
             Stat::make('Artists', \App\Models\Artist::count())
-                ->description('Registered artists')
-                ->color('secondary'),
+                ->description('Registered artists in the community')
+                ->descriptionIcon('heroicon-m-user-circle')
+                ->color('success'),
 
             Stat::make('Brands', \App\Models\Brand::count())
-                ->description('Defined brands')
+                ->description('Active brands in the ecosystem')
+                ->descriptionIcon('heroicon-m-sparkles')
                 ->color('warning'),
 
             Stat::make('Partners', \App\Models\Partner::count())
-                ->description('Active partners')
-                ->color('success'),
+                ->description('Active partnerships')
+                ->descriptionIcon('heroicon-m-user-group')
+                ->color('primary'),
 
             Stat::make('Institutions', \App\Models\CulturalInstitution::count())
                 ->description('Cultural institutions')
-                ->color('tertiary'),
+                ->descriptionIcon('heroicon-m-building-library')
+                ->color('info'),
 
             Stat::make('Organizers', \App\Models\EventOrganizer::count())
                 ->description('Event organizers')
-                ->color('info'),
+                ->descriptionIcon('heroicon-m-calendar-days')
+                ->color('danger'),
 
             Stat::make('Service Providers', \App\Models\ServiceProvider::count())
                 ->description('Available service providers')
-                ->color('danger'),
+                ->descriptionIcon('heroicon-m-briefcase')
+                ->color('success'),
         ];
     }
 }

@@ -4,9 +4,11 @@ namespace App\Filament\Resources\Events;
 
 use App\Models\Event;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
@@ -19,8 +21,10 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\Filter;
 
-class EventResource extends Resource
+class EventResource extends Resource implements HasShieldPermissions
 {
     protected static ?string $model = Event::class;
 
@@ -29,6 +33,18 @@ class EventResource extends Resource
     protected static ?int $navigationSort = 1;
     protected static ?string $recordTitleAttribute = 'title';
 
+    public static function getPermissionPrefixes(): array
+    {
+        return [
+            'view',
+            'view_any',
+            'create',
+            'update',
+            'delete',
+            'delete_any',
+        ];
+    }
+    
     public static function form(Schema $schema): Schema
     {
         return $schema->schema([
@@ -74,7 +90,31 @@ class EventResource extends Resource
                 TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                // additional filters if needed
+                TernaryFilter::make('is_published')
+                    ->label('Publication Status')
+                    ->placeholder('All')
+                    ->trueLabel('Published')
+                    ->falseLabel('Unpublished'),
+                Filter::make('start_date')
+                    ->form([
+                        DatePicker::make('start_from')->label('Start From'),
+                        DatePicker::make('start_until')->label('Start Until'),
+                    ])
+                    ->query(function ($query, array $data) {
+                        return $query
+                            ->when($data['start_from'] ?? null, fn ($q, $date) => $q->whereDate('start_date', '>=', $date))
+                            ->when($data['start_until'] ?? null, fn ($q, $date) => $q->whereDate('start_date', '<=', $date));
+                    }),
+                Filter::make('end_date')
+                    ->form([
+                        DatePicker::make('end_from')->label('End From'),
+                        DatePicker::make('end_until')->label('End Until'),
+                    ])
+                    ->query(function ($query, array $data) {
+                        return $query
+                            ->when($data['end_from'] ?? null, fn ($q, $date) => $q->whereDate('end_date', '>=', $date))
+                            ->when($data['end_until'] ?? null, fn ($q, $date) => $q->whereDate('end_date', '<=', $date));
+                    }),
             ])
             ->actions([
                 EditAction::make(),

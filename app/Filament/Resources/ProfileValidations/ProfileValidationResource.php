@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ProfileValidations;
 
 use App\Models\ProfileValidationRequest;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Resources\Resource;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;
 
-class ProfileValidationResource extends Resource
+class ProfileValidationResource extends Resource implements HasShieldPermissions
 {
     protected static ?string $model = ProfileValidationRequest::class;
 
@@ -30,6 +31,17 @@ class ProfileValidationResource extends Resource
     protected static ?string $label = 'Profile Validation';
     protected static ?string $pluralLabel = 'Profile Validations';
 
+    public static function getPermissionPrefixes(): array
+    {
+        return [
+            'view',
+            'view_any',
+            'update',
+            'delete',
+            'delete_any',
+        ];
+    }
+    
     public static function form(Schema $schema): Schema
     {
         return $schema->schema([

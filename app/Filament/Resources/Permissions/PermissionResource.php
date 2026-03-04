@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Permissions;
 
+use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Resource;
@@ -11,17 +12,29 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Filters;
 use Filament\Support\Icons\Heroicon;
-use Spatie\Permission\Models\Permission as PermissionModel;
+use App\Models\Permission;
 
-class PermissionResource extends Resource
+class PermissionResource extends Resource implements HasShieldPermissions
 {
-    protected static ?string $model = PermissionModel::class;
+    protected static ?string $model = Permission::class;
 
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::Key;
     protected static string|\UnitEnum|null $navigationGroup = 'Parametre';
     protected static ?int $navigationSort = 3;
     protected static ?string $recordTitleAttribute = 'name';
 
+    public static function getPermissionPrefixes(): array
+    {
+        return [
+            'view',
+            'view_any',
+            'create',
+            'update',
+            'delete',
+            'delete_any',
+        ];
+    }
+    
     public static function form(Schema $schema): Schema
     {
         return $schema
