@@ -25,6 +25,7 @@ class Artist extends Model
         'social_links',
         'is_active',
         'is_verified',
+        'rejection_reason',
     ];
 
     /**
@@ -37,6 +38,7 @@ class Artist extends Model
         'social_links' => 'array',
         'is_active' => 'boolean',
         'is_verified' => 'boolean',
+        'rejection_reason' => 'string',
     ];
 
     protected static function booted(): void

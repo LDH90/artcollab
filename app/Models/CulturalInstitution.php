@@ -19,12 +19,14 @@ class CulturalInstitution extends Model
         'logo_path',
         'is_active',
         'is_verified',
+        'rejection_reason',
     ];
 
     protected $casts = [
         'established_date' => 'date',
         'is_active' => 'boolean',
         'is_verified' => 'boolean',
+        'rejection_reason' => 'string',
     ];
 
     protected static function booted(): void

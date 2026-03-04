@@ -33,9 +33,6 @@ class EventOrganizerResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->schema([
-            ComponentsView::make('components.verification-badge')
-                ->visible(fn ($record) => $record && $record->is_verified)
-                ->columnSpan('full'),
 
             TextInput::make('name')
                 ->required()
@@ -98,5 +95,16 @@ class EventOrganizerResource extends Resource
             //'create' => Pages\CreateEventOrganizer::route('/create'),
             'edit' => Pages\EditEventOrganizer::route('/{record}/edit'),
         ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = EventOrganizer::where('is_verified', false)->count();
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
     }
 }

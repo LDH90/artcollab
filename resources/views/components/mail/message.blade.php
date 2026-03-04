@@ -25,7 +25,7 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
         .header {
-            background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+            background: linear-gradient(135deg, #c70251 0%, #871524 100%);
             padding: 40px 20px;
             color: white;
         }
@@ -42,19 +42,19 @@
             padding: 40px;
         }
         h1 {
-            color: #0284c7;
+            color: #b8860b;
             font-size: 26px;
             margin: 20px 0 15px 0;
             padding-bottom: 10px;
         }
         h2 {
-            color: #0284c7;
+            color: #b8860b;
             font-size: 20px;
             margin: 20px 0 12px 0;
             font-weight: 600;
         }
         h3 {
-            color: #0369a1;
+            color: #8a2be2;
             font-size: 16px;
             margin: 15px 0 10px 0;
         }
@@ -88,12 +88,12 @@
             text-decoration: underline;
         }
         .footer {
-            background-color: #f3f4f6;
+            background: linear-gradient(135deg, #c70251 0%, #871524 100%);
             padding: 20px;
             text-align: center;
             font-size: 12px;
-            color: #6b7280;
-            border-top: 1px solid #e5e7eb;
+            color: white;
+            border-top: 1px solid rgba(255,255,255,0.3);
         }
         .footer p {
             margin: 5px 0;
@@ -106,20 +106,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div style="background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%); padding: 40px 20px; width: 100%; box-sizing: border-box;">
+    <div class="container text-color-gray-700">
+        <div style="background: linear-gradient(135deg, #c70251 0%, #871524 100%); padding: 40px 20px; width: 100%; box-sizing: border-box;">
             <div style="text-align: center;">
-                <img src="{{ config('app.url') }}/seawear_logo_blue2.png" alt="Seawear Studio Logo" style="height: 120px; width: 120px; display: block; margin: 0 auto 20px auto;" />
-                <h1 style="margin: 0; font-size: 0px; color: white; border: none; padding: 0;">Seawear Studio</h1>
+                <img src="{{ config('app.url') }}/art_collab_logo.png" alt="Art Collab Logo" style="height: 120px; width: 120px; display: block; margin: 0 auto 20px auto;" />
+                <h1 style="margin: 0; font-size: 0px; color: white; border: none; padding: 0;">Art Collab</h1>
             </div>
         </div>
         <div class="content">
             {!! $slot !!}
         </div>
-        <div class="footer">
-            <p><strong>Seawear Studio</strong></p>
-            <p>📧 team@seawearstudio.com | 📞 +1 (555) 123-4567</p>
-            <p>Custom Marine Wear | Function Meets Style</p>
+        <div class="footer text-color-white">
+            <p><strong>Art collab</strong></p>
+            <p>📧 team@artcollab.com | 📞 +1 (555) 123-4567</p>
+            <p>Artistic world | Talent Meets Style</p>
         </div>
     </div>
 </body>

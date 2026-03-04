@@ -99,4 +99,15 @@ class CulturalInstitutionResource extends Resource
             'edit' => Pages\EditCulturalInstitution::route('/{record}/edit'),
         ];
     }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = CulturalInstitution::where('is_verified', false)->count();
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
 }

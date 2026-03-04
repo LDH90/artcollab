@@ -23,13 +23,17 @@ class EditBrand extends EditRecord
                 ->label(fn () => $this->record->is_verified ? 'Approved' : 'Approve')
                 ->color('success')
                 ->icon('heroicon-m-check-circle')
+                ->visible(fn () => !(!$this->record->is_verified && !empty($this->record->rejection_reason)))
                 ->disabled(fn () => $this->record->is_verified)
                 ->requiresConfirmation(fn () => !$this->record->is_verified)
                 ->modalHeading('Approve Profile')
                 ->modalDescription('Are you sure you want to approve this brand profile?')
                 ->modalSubmitActionLabel('Yes, Approve')
                 ->action(function () {
-                    $this->record->update(['is_verified' => true]);
+                    $this->record->update([
+                        'is_verified' => true,
+                        'rejection_reason' => null,
+                    ]);
                     
                     if ($this->record->email) {
                         Mail::to($this->record->email)->send(
@@ -45,10 +49,11 @@ class EditBrand extends EditRecord
                 }),
 
             Action::make('reject')
-                ->label(fn () => $this->record->is_verified ? 'Rejected' : 'Reject')
+                ->label(fn () => !empty($this->record->rejection_reason) ? 'Rejected' : 'Reject')
                 ->color('danger')
                 ->icon('heroicon-m-x-circle')
-                ->disabled(fn () => $this->record->is_verified)
+                ->visible(fn () => !$this->record->is_verified || !empty($this->record->rejection_reason))
+                ->disabled(fn () => !$this->record->is_verified && !empty($this->record->rejection_reason))
                 ->form([
                     Textarea::make('rejection_reason')
                         ->label('Rejection Reason')
@@ -57,7 +62,10 @@ class EditBrand extends EditRecord
                         ->required(),
                 ])
                 ->action(function (array $data) {
-                    $this->record->update(['is_verified' => false]);
+                    $this->record->update([
+                        'is_verified' => false,
+                        'rejection_reason' => $data['rejection_reason'],
+                    ]);
                     
                     if ($this->record->email) {
                         Mail::to($this->record->email)->send(

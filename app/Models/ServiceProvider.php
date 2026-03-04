@@ -18,11 +18,13 @@ class ServiceProvider extends Model
         'logo_path',
         'is_active',
         'is_verified',
+        'rejection_reason',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
         'is_verified' => 'boolean',
+        'rejection_reason' => 'string',
     ];
 
     protected static function booted(): void

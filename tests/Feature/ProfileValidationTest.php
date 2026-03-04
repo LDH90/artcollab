@@ -91,4 +91,16 @@ class ProfileValidationTest extends TestCase
         $this->assertEquals('Updated Name', $brand->name);
         $this->assertTrue($brand->is_verified);
     }
+
+    /** @test */
+    public function model_can_store_rejection_reason()
+    {
+        $brand = Brand::factory()->create(["is_verified" => false]);
+        $brand->update(["rejection_reason" => "Data invalid"]);
+
+        $this->assertDatabaseHas('brands', [
+            'id' => $brand->id,
+            'rejection_reason' => 'Data invalid',
+        ]);
+    }
 }

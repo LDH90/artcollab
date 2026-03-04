@@ -16,11 +16,13 @@ class EventOrganizer extends Model
         'logo_path',
         'is_verified',
         'is_active',
+        'rejection_reason',
     ];
 
     protected $casts = [
         'is_verified' => 'boolean',
         'is_active' => 'boolean',
+        'rejection_reason' => 'string',
     ];
 
     protected static function booted(): void

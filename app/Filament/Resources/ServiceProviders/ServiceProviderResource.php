@@ -97,4 +97,16 @@ class ServiceProviderResource extends Resource
             'edit' => Pages\EditServiceProvider::route('/{record}/edit'),
         ];
     }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = ServiceProvider::where('is_verified', false)->count();
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
 }
+

@@ -102,4 +102,20 @@ class ArtistResource extends Resource
             'edit' => Pages\EditArtist::route('/{record}/edit'),
         ];
     }
+
+    /**
+     * Show a badge when there are unverified community members.
+     * Placed under the "Community" section of the sidebar.
+     */
+    public static function getNavigationBadge(): ?string
+    {
+        $count = Artist::where('is_verified', false)->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
 }
