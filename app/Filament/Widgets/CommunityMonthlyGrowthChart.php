@@ -17,6 +17,14 @@ class CommunityMonthlyGrowthChart extends ChartWidget
     protected ?string $description = 'Monthly registration trends across all community resources (last 12 months)';
     protected ?string $pollingInterval = '30s';
 
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+
+        return $user->can('View:CommunityMetricsStats') ;
+
+    }
+
     protected function getData(): array
     {
         $months = 12;

@@ -9,6 +9,12 @@ use Carbon\Carbon;
 
 class PartnersStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+
+    {
+        return auth()->user()->can('View:Partner');
+    }
+
     protected function getStats(): array
     {
         $total = Partner::count();

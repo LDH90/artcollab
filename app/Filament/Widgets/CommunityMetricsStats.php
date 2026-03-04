@@ -16,6 +16,17 @@ class CommunityMetricsStats extends BaseWidget
 {
     protected ?string $pollingInterval = '30s';
 
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+
+        if (! $user) {
+            return false;
+        }
+
+        return $user->can('View:CommunityMetricsStats') ;
+    }
+
     protected function getStats(): array
     {
         $models = [Artist::class, Partner::class, ServiceProvider::class, EventOrganizer::class, Brand::class, CulturalInstitution::class];

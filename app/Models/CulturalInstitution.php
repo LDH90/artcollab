@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CulturalInstitutionType;
 use Illuminate\Database\Eloquent\Model;
 
 class CulturalInstitution extends Model
@@ -27,6 +28,7 @@ class CulturalInstitution extends Model
         'is_active' => 'boolean',
         'is_verified' => 'boolean',
         'rejection_reason' => 'string',
+        'type' => CulturalInstitutionType::class,
     ];
 
     protected static function booted(): void

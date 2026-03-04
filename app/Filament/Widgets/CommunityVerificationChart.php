@@ -17,6 +17,17 @@ class CommunityVerificationChart extends ChartWidget
     protected ?string $pollingInterval = '30s';
     protected ?string $description = 'Verified vs Pending members by resource type';
 
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+        return $user->can('View:Artist') || 
+               $user->can('View:Partner') || 
+               $user->can('View:ServiceProvider') || 
+               $user->can('View:EventOrganizer') || 
+               $user->can('View:Brand') || 
+               $user->can('View:CulturalInstitution');
+    }
+
     protected function getData(): array
     {
         $resources = [

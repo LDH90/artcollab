@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CulturalInstitutions;
 
+use App\Enums\CulturalInstitutionType;
 use App\Models\CulturalInstitution;
 use BackedEnum;
 use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
@@ -12,11 +13,12 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ToggleColumn;
@@ -29,7 +31,7 @@ class CulturalInstitutionResource extends Resource implements HasShieldPermissio
 {
     protected static ?string $model = CulturalInstitution::class;
 
-    protected static BackedEnum|string|null $navigationIcon = Heroicon::AcademicCap;
+    protected static BackedEnum|string|null $navigationIcon = Heroicon::User;
     protected static string|\UnitEnum|null $navigationGroup = 'Community';
     protected static ?int $navigationSort = 4;
     protected static ?string $recordTitleAttribute = 'name';
@@ -64,7 +66,9 @@ class CulturalInstitutionResource extends Resource implements HasShieldPermissio
             TextInput::make('email')->email(),
             TextInput::make('phone'),
             TextInput::make('address'),
-            TextInput::make('type'),
+            Select::make('type')
+                ->options(CulturalInstitutionType::options())
+                ->required(),
             DatePicker::make('established_date'),
             Toggle::make('is_active')->label('Active'),
             Toggle::make('is_verified')->label('Verified'),
@@ -81,7 +85,9 @@ class CulturalInstitutionResource extends Resource implements HasShieldPermissio
                     ->label('Logo')
                     ->rounded()
                     ->toggleable(isToggledHiddenByDefault: false),
-                TextColumn::make('type')->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('type')
+                    ->formatStateUsing(fn ($state) => $state?->label())
+                    ->toggleable(isToggledHiddenByDefault: true),
                 BadgeColumn::make('is_verified')
                     ->label('Verified')
                     ->color(fn ($state) => $state ? 'success' : 'warning')
@@ -103,6 +109,7 @@ class CulturalInstitutionResource extends Resource implements HasShieldPermissio
                     ->falseLabel('Inactive'),
                 SelectFilter::make('type')
                     ->label('Institution Type')
+                    ->options(CulturalInstitutionType::options())
                     ->multiple(),
                 Filter::make('created_at')
                     ->form([

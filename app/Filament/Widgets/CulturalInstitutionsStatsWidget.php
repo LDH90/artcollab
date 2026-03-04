@@ -9,6 +9,12 @@ use Carbon\Carbon;
 
 class CulturalInstitutionsStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+
+    {
+        return auth()->user()->can('View:CulturalInstitution');
+    }
+
     protected function getStats(): array
     {
         $total = CulturalInstitution::count();

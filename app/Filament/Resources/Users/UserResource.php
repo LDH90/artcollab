@@ -24,7 +24,7 @@ class UserResource extends Resource
      * match the union exactly to prevent PHP errors when the value is inherited.
      */
     protected static string|\UnitEnum|null $navigationGroup = 'Parametre';
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 8;
 
     protected static ?string $recordTitleAttribute = 'name';
 

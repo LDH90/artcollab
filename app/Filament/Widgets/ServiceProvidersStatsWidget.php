@@ -9,6 +9,12 @@ use Carbon\Carbon;
 
 class ServiceProvidersStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+
+    {
+        return auth()->user()->can('View:ServiceProvider');
+    }
+
     protected function getStats(): array
     {
         $total = ServiceProvider::count();

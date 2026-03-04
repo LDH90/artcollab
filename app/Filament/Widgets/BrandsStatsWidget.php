@@ -9,6 +9,11 @@ use Carbon\Carbon;
 
 class BrandsStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()->can('View:Brand');
+    }
+
     protected function getStats(): array
     {
         $total = Brand::count();

@@ -9,6 +9,11 @@ use Carbon\Carbon;
 
 class ArticleStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()->can('View:Article');
+    }
+
     protected function getStats(): array
     {
         $total = Article::count();

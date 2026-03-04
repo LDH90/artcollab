@@ -32,6 +32,9 @@ class RoleResource extends Resource implements HasShieldPermissions
 
     protected static string|\UnitEnum|null $navigationGroup = 'Parametre';
 
+    protected static ?int $navigationSort = 9;
+
+
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function getPermissionPrefixes(): array
@@ -161,8 +164,8 @@ class RoleResource extends Resource implements HasShieldPermissions
     }
 
 
-    public static function canGloballySearch(): bool
-    {
-        return Utils::isResourceGloballySearchable() && count(static::getGloballySearchableAttributes()) && static::canViewAny();
-    }
+    // public static function canGloballySearch(): bool
+    // {
+    //     return Utils::isResourceGloballySearchable() && count(static::getGloballySearchableAttributes()) && static::canViewAny();
+    // }
 }

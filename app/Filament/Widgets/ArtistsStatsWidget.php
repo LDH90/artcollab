@@ -9,6 +9,11 @@ use Carbon\Carbon;
 
 class ArtistsStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()->can('View:Artist');
+    }
+
     protected function getStats(): array
     {
         $total = Artist::count();

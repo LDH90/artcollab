@@ -20,7 +20,7 @@ class PermissionResource extends Resource implements HasShieldPermissions
 
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::Key;
     protected static string|\UnitEnum|null $navigationGroup = 'Parametre';
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 10;
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function getPermissionPrefixes(): array

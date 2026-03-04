@@ -18,6 +18,21 @@ class StatsOverview extends BaseWidget
      */
     protected ?string $pollingInterval = '30s';
 
+    public static function canView(): bool
+
+    {
+        $user = auth()->user();
+        // Allow stats overview if user can view any major resource
+        return $user->can('View:Article') || 
+               $user->can('View:Event') || 
+               $user->can('View:Artist') || 
+               $user->can('View:Brand') || 
+               $user->can('View:Partner') || 
+               $user->can('View:CulturalInstitution') || 
+               $user->can('View:ServiceProvider') || 
+               $user->can('View:EventOrganizer');
+    }
+
     protected function getStats(): array
     {
         return [

@@ -9,6 +9,12 @@ use Carbon\Carbon;
 
 class EventOrganizersStatsWidget extends BaseWidget
 {
+   public static function canView(): bool
+
+    {
+        return auth()->user()->can('View:EventOrganizer');
+    }
+
     protected function getStats(): array
     {
         $total = EventOrganizer::count();
